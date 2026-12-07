@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phạm Nguyễn Thái An — Architecture</title>
+<meta name="claude:search" content="A personal architecture and urban planning portfolio website. It opens on a split screen with a black-and-white portrait, a large name and a short profile, followed by a CV of education, experience, recognition and skills. Projects scroll as full-screen stacked panels that slide over each other, or as an index list; each opens a detail page with facts, description and boards. The owner can edit text and upload images in place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<style>
+/* VOICE: a studio's own site; quiet, confident, image-led, very little chrome
+   IDEA: a personal monograph: portrait spread first, then projects as full-bleed plates that slide over each other like turning pages
+   PICTURE: each project's hero render, full screen, with the name set large across its foot
+   COLOUR and TYPE: white and near-black only, renders carry the colour; Josefin Sans (geometric drafting letter) for names and headings, Be Vietnam Pro for text
+   LAYOUT: label column + content column (1:3) rhythm everywhere; grid or index view for works; detail = hero, facts row, statement, boards, next-project band */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#111,#eee);--mute:light-dark(#777,#8c8c8c);--line:light-dark(#e6e6e6,#262626);--soft:light-dark(#f2f2f2,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05;text-wrap:balance}
+.big,.state,.brand,.li h3,.cols h3,.next h2,.card .c b,.idx a b,.lab,.more{font-family:"Josefin Sans","Futura",sans-serif}
+.lab,.cols h3{text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.pad{padding-inline:max(4vw,16px)}
+.mute{color:var(--mute)}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;color:#fff;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));transition:background .3s,color .3s}
+header.solid{color:var(--ink);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:17px}
+nav{display:flex;gap:clamp(12px,3vw,36px)}
+nav a{font-size:15px;min-height:44px;display:inline-flex;align-items:center;opacity:.7}
+nav a.on,nav a:hover{opacity:1}
+.view{display:none}.view.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}*{scroll-behavior:auto!important}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:520px;color:#fff;overflow:hidden;background:#222}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 55%)}
+.hero .cap{position:absolute;inset:auto 0 0;z-index:1;padding-bottom:clamp(24px,5vw,56px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.big{font-size:clamp(44px,8.4vw,132px);font-weight:300;letter-spacing:-.02em;line-height:1}
+.hero .side{font-size:15px;max-width:30ch;opacity:.9}
+.scrollcue{font-size:14px;opacity:.8}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100svh}
+.pimg{position:relative;overflow:hidden;background:#111;min-height:420px}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:zoom 14s ease-out both}
+.pimg .upl{position:absolute;z-index:2;bottom:20px;left:20px}
+.itxt{display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(18px,2.4vw,32px);padding-top:120px;padding-bottom:clamp(32px,5vw,72px)}
+.itxt .big{font-size:clamp(46px,7vw,116px);max-width:11ch}
+.kick{font:400 13px "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.roleline{font-size:clamp(17px,1.6vw,21px);display:flex;gap:14px;align-items:center}
+.roleline::before{content:"";width:48px;height:1px;background:currentColor}
+.itxt .state{max-width:30ch}
+.ibot{display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.ibot .more{margin-top:12px;font-size:clamp(18px,1.8vw,24px)}
+.ibot .facts2{display:flex;gap:28px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:12px}
+.ibot .facts2 b{display:block;color:var(--ink);font:400 26px "Josefin Sans",sans-serif}
+/* rows */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px clamp(24px,4vw,64px);padding-block:clamp(36px,6vw,96px);border-top:1px solid var(--line)}
+.lab{font-size:15px;color:var(--mute)}
+.state{font-size:clamp(22px,2.6vw,34px);font-weight:300;line-height:1.3;letter-spacing:-.01em;margin:0;max-width:34ch}
+.state+.state{margin-top:24px}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.portrait,.noimg{display:grid;place-items:center;font:300 40px "Josefin Sans",sans-serif;color:var(--mute);background:var(--soft)}
+.portrait{width:clamp(110px,13vw,180px);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.hero .noimg{position:absolute;inset:0;background:#2a2a2a;font-size:0}
+.ph .noimg{width:100%;height:100%;font-size:22px;text-align:center;padding:16px}
+.upl{all:unset;cursor:pointer;font-size:14px;background:#2f7cf6;color:#fff;border-radius:999px;padding:0 16px;min-height:40px;align-items:center}
+.hero .upl{position:absolute;z-index:2;top:84px;right:max(4vw,16px)}
+.bwrap{position:relative}.bwrap .delb{position:absolute;top:8px;right:8px;background:#fff;border-radius:999px}
+.empty{padding:48px 0;color:var(--mute);border:1px dashed var(--line);text-align:center}
+.list{display:grid}
+.li{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.li:first-child{padding-top:0}
+.li time{color:var(--mute);font-size:15px;white-space:nowrap}
+.li h3{font-size:19px;font-weight:500}
+.li p,.li ul{margin:4px 0 0;color:var(--mute);font-size:15px}
+.li ul{padding-left:18px}
+.li .r{color:var(--mute);font-size:15px;text-align:right}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cols h3{font-size:15px;color:var(--mute);margin-bottom:12px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cols li span{color:var(--mute)}
+.teaser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.teaser a{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.teaser img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.teaser a:hover img{transform:scale(1.05)}
+.more{display:inline-flex;align-items:center;gap:12px;font-size:clamp(22px,2.6vw,34px);font-weight:300;margin-top:28px;min-height:44px;border-bottom:1px solid currentColor}
+/* project scroll */
+.stack{position:relative}
+.panel{position:sticky;top:0;height:100svh;display:block;overflow:hidden;color:#fff;background:#161616}
+.panel>img,.panel>.noimg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;transform:translate3d(0,calc(var(--e,0)*-10%),0) scale(calc(1 + var(--k,0)*.12));will-change:transform}
+.panel::before{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:calc(var(--k,0)*.65);pointer-events:none}
+.panel .pcap,.panel .pnum{z-index:2}
+.panel .pcap{transform:translate3d(0,calc(var(--k,0)*-60px),0);will-change:transform}html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}
+.panel>.noimg{font-size:0;background:radial-gradient(circle at 70% 30%,#2c2c2c,#121212)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 55%,rgba(0,0,0,.25))}
+.pcap{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(28px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 32px}
+.pcap>*{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.panel.in .pcap>*{opacity:1;transform:none}.panel.in .pcap>*:nth-child(2){transition-delay:.12s}
+.pcap .big{font-size:clamp(40px,7.4vw,124px)}
+.pcap p{margin:14px 0 0;font-size:16px;opacity:.85}
+.pcap .go{font:400 15px "Be Vietnam Pro",sans-serif;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px;white-space:nowrap}
+.pnum{position:absolute;z-index:1;top:clamp(84px,12vh,130px);right:max(4vw,16px);font:300 clamp(64px,12vw,200px)/1 "Josefin Sans",sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.pcount{position:fixed;z-index:26;right:max(4vw,16px);top:50%;transform:translateY(-50%);display:none;flex-direction:column;align-items:flex-end;gap:10px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.gap{height:55svh;pointer-events:none}
+.pcount.on{display:flex}
+.pcount a{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;font:400 13px "Josefin Sans",sans-serif;opacity:.45;min-height:28px}
+.pcount a::before{content:"";width:18px;height:1px;background:currentColor;transition:width .4s}
+.pcount a.on{opacity:1}.pcount a.on::before{width:42px}
+@media(prefers-reduced-motion:reduce){.panel>img,.pcap,.pcap>*{transition:none;transform:none!important;opacity:1}}
+@media(max-width:700px){.pcount{display:none!important}.pcap{grid-template-columns:minmax(0,1fr)}}
+/* works */
+.whead{padding-top:clamp(110px,14vw,180px);padding-bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.tog{display:flex;gap:20px}
+.tog button{all:unset;cursor:pointer;font-size:15px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+.tog button.on{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,48px) 16px;padding-bottom:clamp(64px,8vw,120px)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease,filter .6s}
+.card:hover img{transform:scale(1.04)}
+.card .c{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:15px}
+.card .c b{font-weight:500}
+.card .c span{color:var(--mute);white-space:nowrap}
+.card small{display:block;color:var(--mute);font-size:14px}
+.idx{padding-bottom:clamp(64px,8vw,120px)}
+.idx .h,.idx a{display:grid;grid-template-columns:3em minmax(0,3fr) minmax(0,2fr) minmax(0,2fr) 5em;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.idx .h{font-size:14px;color:var(--mute)}
+.idx .h button{all:unset;cursor:pointer}.idx .h button:hover{color:var(--ink)}
+.idx a{font-size:16px;transition:padding .3s}
+.idx a b{font-weight:500;font-size:clamp(18px,1.8vw,24px)}
+.idx a span{color:var(--mute)}
+.idx a:hover{padding-left:10px}
+.idx .yr{text-align:right;white-space:nowrap}
+.peek{position:fixed;z-index:25;width:340px;aspect-ratio:4/3;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .25s;transform:translate(24px,-50%)}
+.peek.on{opacity:1}
+@media(hover:none){.peek{display:none}}
+/* detail */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 24px;padding-block:28px;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mute)}.facts dd{margin:4px 0 0;font-size:16px}
+.boards{display:grid;gap:clamp(8px,1.5vw,20px);padding-bottom:clamp(36px,6vw,96px)}
+.boards button{all:unset;cursor:zoom-in;display:block;background:#fff}
+.boards img{width:100%;height:auto;aspect-ratio:2/1}
+.next{position:relative;display:block;height:clamp(300px,60vh,620px);color:#fff;overflow:hidden;background:#222}
+.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.next:hover img{transform:scale(1.04)}
+.next::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.next .cap{position:absolute;z-index:1;inset:auto 0 0;padding-bottom:clamp(24px,4vw,48px)}
+.next small{font-size:15px;opacity:.85}
+.next h2{font-size:clamp(36px,6vw,92px);font-weight:300;letter-spacing:-.03em;margin-top:6px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:#0b0b0b;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .track::-webkit-scrollbar{display:none}
+.lb figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:60px 12px 8px}
+.lb figure img{max-height:calc(100svh - 136px);width:auto;max-width:100%;object-fit:contain;background:#fff}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;color:#ccc;padding:10px max(4vw,16px);font-size:14px}
+.lb button{all:unset;cursor:pointer;color:#fff;min-width:44px;min-height:44px;display:inline-grid;place-items:center;font-size:15px}
+.lb .x{position:absolute;top:8px;right:max(4vw,16px)}
+footer{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,80px) 28px}
+footer .big{font-size:clamp(34px,6vw,88px)}
+footer .f2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:15px;color:var(--mute)}
+footer .f2 a:hover{color:var(--ink)}
+@media(max-width:900px){.grid,.teaser{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.idx .h span:nth-child(4),.idx a span:nth-child(4){display:none}.idx .h,.idx a{grid-template-columns:2.5em minmax(0,3fr) minmax(0,2fr) 4.5em}}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}.pimg{min-height:0;aspect-ratio:4/5;max-height:78svh;margin-top:68px}.itxt{padding-top:28px}}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.li{grid-template-columns:minmax(0,1fr)}.li .r{text-align:left}.prof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){header{gap:10px}.brand{font-size:14px;white-space:nowrap}nav{gap:12px}nav a{font-size:14px}}
+@media(max-width:560px){.grid,.teaser,.cols{grid-template-columns:minmax(0,1fr)}.idx .h span:nth-child(3),.idx a span:nth-child(3){display:none}.idx .h,.idx a{grid-template-columns:2.2em minmax(0,1fr) 4.5em}.hero .side{display:none}}
+/* edit mode */
+.edbtn{position:fixed;right:max(4vw,16px);bottom:20px;z-index:40;font:500 15px "Be Vietnam Pro",sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.edbar{position:fixed;inset:auto 0 0;z-index:41;display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:#111;color:#fff;font-size:15px}
+body.editing .edbar{display:flex}body.editing .edbtn{display:none}
+.edbar .msg{margin-right:auto;opacity:.85}
+.edbar button{font:500 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #555;background:none;color:#fff;cursor:pointer}
+.edbar button.pri{background:#fff;color:#111;border-color:#fff}
+body.editing [data-p]{outline:1px dashed color-mix(in srgb,currentColor 45%,transparent);outline-offset:3px;cursor:text;border-radius:2px}
+body.editing [data-p]:focus{outline:2px solid #2f7cf6;background:color-mix(in srgb,#2f7cf6 8%,transparent)}
+body.editing [data-p]:empty::before{content:"(trống, bấm để nhập)";opacity:.45}
+.ed{display:none!important}body.editing .ed{display:inline-flex!important}
+.addb{all:unset;cursor:pointer;margin-top:12px;font-size:14px;color:#2f7cf6;min-height:36px;align-items:center}
+.delb{all:unset;cursor:pointer;color:#d33;font-size:14px;margin-left:8px;min-width:28px;min-height:28px;justify-content:center;align-items:center}
+body.editing{padding-bottom:80px}
+.hint{display:none;margin:0 0 8px;font-size:14px;color:var(--mute)}body.editing .hint{display:block}
+</style>
+</head>
+<body>
+<header class="pad">
+  <a class="brand" href="#cv" data-name>Phạm Nguyễn Thái An</a>
+  <nav><a href="#cv" data-v="cv">Profile</a><a href="#works" data-v="works">Projects</a><a href="#contact" data-v="contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="view" id="v-cv"></section>
+<section class="view" id="v-works">
+  <div class="pad">
+    <div class="whead"><h1 class="big">Projects</h1>
+      <div class="tog"><button id="tg-grid" class="on">Scroll</button><button id="tg-idx">Index</button></div></div>
+    <p class="hint">Tên, loại hình, địa điểm và năm của dự án sửa trong trang chi tiết của từng dự án.</p>
+    <div class="idx" id="idx" hidden></div>
+  </div>
+  <div class="stack" id="grid"></div>
+  <nav class="pcount" id="pcount" aria-label="Projects"></nav>
+  <img class="peek" id="peek" alt="">
+</section>
+<section class="view" id="v-detail"></section>
+</main>
+
+<footer class="pad" id="contact"></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Board viewer">
+  <button class="x" id="lbx" aria-label="Close">Close ✕</button>
+  <div class="track" id="track" data-lenis-prevent></div>
+  <div class="bar"><button id="lbp" aria-label="Previous board">← Prev</button><span id="lbc"></span><button id="lbn" aria-label="Next board">Next →</button></div>
+</div>
+
+<button class="edbtn" id="edbtn" hidden>✎ Edit</button>
+<div class="edbar" id="edbar"><span class="msg" id="edmsg">Bấm vào chữ có khung nét đứt để sửa.</span><button id="edcancel">Huỷ</button><button class="pri" id="edsave">Lưu</button></div>
+
+<script src="js/lenis.min.js"></script>
+<script>
+{
+const DEF={
+ profile:{"name": "Pham Nguyen Thai An", "portrait": "", "role": "Architecture & Urban Planning", "tag": "Selected works", "bio1": "I study Architecture and Urban Planning as a double major, and I like working across both scales: from the detail of a single room to the structure of a whole neighbourhood.", "bio2": "My process begins with observing how people live in and move through a place, then shapes buildings, streets and landscape into one continuous experience. I am drawn to local identity, public space and sustainable urban growth, and I believe careful architecture and thoughtful planning together can make cities more liveable, more inclusive and more connected to their own stories.", "email": "", "phone": "", "behance": "", "cta": "Let’s talk."},
+ edu:[["2024–present", "University of Architecture Ho Chi Minh City", "Major Architecture"], ["2023–present", "University of Architecture Ho Chi Minh City", "Major Urban planning"], ["2022–2023", "University of Social Sciences and Humanities", "Major: Russian Linguistics and Literature"], ["2019–2022", "Thang Long High School for the Gifted", "Major: Biology"]],
+ exp:[["06–07/2024", "Graduation Project Support", ["Research presentation layout and visual organization", "Photoshop development, interior vignette design support", "Project report preparation"]], ["06–07/2023", "Graduation Project Support", ["Refined 2D drawings and assisted layout development", "Site analysis and concept presentation"]], ["09/2025", "TOTO Competition 2025", ["Conceptualization", "Visual leader", "Structural leader"]], ["01/2026", "Student scientific research UAH", ["Key research"]]],
+ ach:[["09/2025", "TOTO Competition 2025, Re-arrangement", "Participant"], ["02/2024", "FESTIVAL 2024, Pavilion design", "Participant"], ["11/2022", "Saigon Palette, Saigon Market Contest", "Consolation Prize"], ["2021–2022", "High academic performance", "GPA 3.56 / 4"]],
+ sw:[["AutoCAD", "Good"], ["SketchUp", "Good"], ["Revit", "Good"], ["D5 Render", "Good"], ["Photoshop", "Excellent"], ["Blender", "Basic"], ["Enscape", "Excellent"], ["Indesign", "Good"], ["Canva", "Excellent"]],
+ studio:["Teamwork", "Presentation", "Sketching, hand drawing", "Model making"],
+ lang:[["Vietnamese", "Native"], ["English", "CEFR B2"]],
+ interests:["Creative arts", "Reading", "Illustration, visual architecture", "Travelling", "Photography"],
+ projects:[
+ {id:'tay-nguyen-catholic-museum',img:1,t:'Tay Nguyen Catholic Museum',k:'Museum',c:'Graduation project',loc:'Dalat',y:'2025',from:4,to:24,
+  f:[['Status','Graduation project'],['Year','07/2025'],['Typology','Catholic museum'],['Location','Ward 8, Dalat City'],['Land area','4.5 ha'],['Recognition','Tamayouz Award 2025, Top 100']],
+  d:'Tay Nguyen Catholic Museum is located within a natural forest landscape, where architecture is conceived as an extension of the site. The large roof forms are inspired by traditional longhouses and communal spaces of the Central Highlands, combined with a ceremonial central plaza. The project aims to honor religious values, local culture, and the harmonious relationship between architecture, people, and nature.'},
+ {id:'martial-arts-center',img:2,t:'Martial Arts Center',k:'Arena',c:'Academic project',loc:'Ho Chi Minh City',y:'2024',from:25,to:33,
+  f:[['Status','4th year project'],['Year','05/2024'],['Typology','Arena'],['Location','Rach Chiec, District 9, Ho Chi Minh City'],['Land area','5 ha']],
+  d:'The Martial Arts Center, inspired by the image of a cultural boat, embodies the spirit of preserving and sharing martial arts. With a flat roof and a lifted façade envelope, the building forms a modern, recognizable silhouette on the Rạch Chiếc canal. It serves as both a training space and a cultural hub, connecting people with nature and the heritage of martial arts.'},
+ {id:'terraces-hotel',img:3,t:'Terraces Hotel',k:'Hotel',c:'Academic project',loc:'Ho Chi Minh City',y:'2024',from:34,to:40,
+  f:[['Status','5th year project'],['Year','11/2024'],['Typology','Urban hotel'],['Location','Phu My Hung, District 7, Ho Chi Minh City'],['Land area','1.5 ha']],
+  d:'Terraces Hotel is an urban hotel in Phu My Hung, South Saigon, where modern city life meets the riverside landscape. Inspired by stepped terraces, the design creates cascading layers from the podium to the tower, forming active landscape spaces and opening views toward the city and the river.'},
+ {id:'project-04',t:'Project 04',k:'',c:'',loc:'',y:'',from:0,to:-1,img:0,
+  f:[['Status',''],['Year',''],['Typology',''],['Location',''],['Land area','']],d:''},
+ {id:'project-05',t:'Project 05',k:'',c:'',loc:'',y:'',from:0,to:-1,img:0,
+  f:[['Status',''],['Year',''],['Typology',''],['Location',''],['Land area','']],d:''},
+ {id:'project-06',t:'Project 06',k:'',c:'',loc:'',y:'',from:0,to:-1,img:0,
+  f:[['Status',''],['Year',''],['Typology',''],['Location',''],['Land area','']],d:''},
+ ]};
+let D=JSON.parse(JSON.stringify(DEF));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const E=(tag,path,val,cls='')=>`<${tag}${cls?` class="${cls}"`:''} data-p="${path}">${esc(val)}</${tag}>`;
+const del=path=>`<button class="delb ed" data-del="${path}" aria-label="Remove">✕</button>`;
+const add=(path,label)=>`<button class="addb ed" data-add="${path}">+ ${label}</button>`;
+const telOf=s=>String(s).replace(/[^\d+]/g,'');
+const blob=id=>'/_blob/'+encodeURIComponent(id);
+const coverSrc=p=>p.cover?blob(p.cover):(p.img?`img/cover/${p.img}.webp`:'');
+const coverImg=(p,cls='',lazy=true)=>{const s=coverSrc(p);return s?`<img ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}">`:`<div class="noimg">${esc(p.t)}<br><small>Coming soon</small></div>`};
+const boardsOf=p=>{const r=[];for(let n=p.from;n<=p.to;n++)r.push({src:`img/pages/p${pad(n)}.webp`});(p.boards||[]).forEach((id,j)=>r.push({src:blob(id),j}));return r};
+const safeUrl=u=>/^https:\/\//.test(u)?u:'#';
+
+function renderCV(){
+  const p=D.profile,P=D.projects;
+  const li=(arr,key,body)=>arr.map((e,i)=>`<div class="li">${E('time',`${key}.${i}.0`,e[0])}<div>${E('h3',`${key}.${i}.1`,e[1])}${body(e,i)}</div>${del(`${key}.${i}`)}</div>`).join('');
+  const ptr=p.portrait?blob(p.portrait):'img/portrait.jpg';
+  $('#v-cv').innerHTML=`<div class="intro">
+    <div class="pimg"><img src="${esc(ptr)}" alt="Portrait of ${esc(p.name)}"><button class="upl ed" data-up="profile.portrait">Đổi ảnh chân dung</button></div>
+    <div class="itxt pad">
+      <div class="kick"><span>Portfolio</span><span>·</span>${E('span','profile.tag',p.tag)}</div>
+      ${E('h1','profile.name',p.name,'big')}
+      <div class="roleline">${E('span','profile.role',p.role)}</div>
+      ${E('p','profile.bio1',p.bio1,'state')}
+      <div class="ibot"><a class="more" href="#works">View projects →</a>
+        <div class="facts2"><span><b>${pad(P.length)}</b>projects</span><span><b>${esc(D.sw.length)}</b>software</span><span><b>${esc(D.lang.length)}</b>languages</span></div></div>
+    </div>
+  </div>
+  <div class="pad">
+   <div class="row" style="border-top:0"><div class="lab">About</div><div>${E('p','profile.bio2',p.bio2,'state mute')}</div></div>
+   <div class="row"><div class="lab">Education</div><div class="list">${li(D.edu,'edu',(e,i)=>E('p',`edu.${i}.2`,e[2]))}${add('edu','Thêm học vấn')}</div></div>
+   <div class="row"><div class="lab">Experience</div><div class="list">${li(D.exp,'exp',(e,i)=>`<ul>${e[2].map((x,j)=>E('li',`exp.${i}.2.${j}`,x)).join('')}</ul>${add(`exp.${i}.2`,'Thêm ý')}`)}${add('exp','Thêm kinh nghiệm')}</div></div>
+   <div class="row"><div class="lab">Recognition</div><div class="list">${D.ach.map((e,i)=>`<div class="li">${E('time',`ach.${i}.0`,e[0])}${E('h3',`ach.${i}.1`,e[1])}<span class="r">${E('span',`ach.${i}.2`,e[2])}${del(`ach.${i}`)}</span></div>`).join('')}${add('ach','Thêm giải thưởng')}</div></div>
+   <div class="row"><div class="lab">Skills</div><div class="cols">
+     <div><h3>Software</h3><ul>${D.sw.map((s,i)=>`<li>${E('b',`sw.${i}.0`,s[0])} <span>${E('span',`sw.${i}.1`,s[1])}${del(`sw.${i}`)}</span></li>`).join('')}</ul>${add('sw','Thêm phần mềm')}</div>
+     <div><h3>Studio skills</h3><ul>${D.studio.map((s,i)=>`<li>${E('span',`studio.${i}`,s,'x')}${del(`studio.${i}`)}</li>`).join('')}</ul>${add('studio','Thêm kỹ năng')}</div>
+     <div><h3>Languages</h3><ul>${D.lang.map((s,i)=>`<li>${E('b',`lang.${i}.0`,s[0])} <span>${E('span',`lang.${i}.1`,s[1])}${del(`lang.${i}`)}</span></li>`).join('')}</ul>${add('lang','Thêm ngôn ngữ')}
+       <h3 style="margin-top:24px">Interests</h3><ul>${D.interests.map((s,i)=>`<li>${E('span',`interests.${i}`,s,'x')}${del(`interests.${i}`)}</li>`).join('')}</ul>${add('interests','Thêm sở thích')}</div>
+   </div></div>
+   <div class="row"><div class="lab">Selected projects</div><div><div class="teaser">${P.slice(0,3).map(q=>`<a href="#${q.id}" aria-label="${esc(q.t)}">${coverImg(q)}</a>`).join('')}</div><a class="more" href="#works">All ${P.length} projects →</a></div></div>
+  </div>`;
+  $('#contact').innerHTML=`${E('h2','profile.cta',p.cta,'big')}<div class="f2">
+    <span${p.email?'':' class="ed"'}>Email: <a href="mailto:${esc(p.email)}">${E('span','profile.email',p.email)}</a></span>
+    <span${p.phone?'':' class="ed"'}>Phone: <a href="tel:${esc(telOf(p.phone))}">${E('span','profile.phone',p.phone)}</a></span>
+    <span${p.behance?'':' class="ed"'}><a href="${esc(safeUrl(p.behance))}" target="_blank" rel="noopener">Behance / website ↗</a> ${E('span','profile.behance',p.behance,'ed')}</span>
+    <span>© 2026 ${esc(p.name)}</span></div>`;
+  document.querySelectorAll('[data-name]').forEach(n=>n.textContent=p.name);
+}
+function renderWorks(){
+  const P=D.projects;
+  $('#grid').innerHTML=P.map((p,i)=>(i?'<div class="gap" aria-hidden="true"></div>':'')+`<a class="panel" href="#${p.id}" data-i="${p.n}">${coverImg(p,'',p.n>2)}<span class="pnum" aria-hidden="true">${pad(p.n)}</span>
+    <div class="pcap pad"><div><h2 class="big">${esc(p.t)}</h2><p>${esc([p.k,p.loc,p.y].filter(Boolean).join(' · ')||'Coming soon')}</p></div><span class="go">View project →</span></div></a>`).join('');
+  $('#pcount').innerHTML=P.map(p=>`<a href="#${p.id}" data-i="${p.n}" data-jump="${p.n}">${pad(p.n)}</a>`).join('');
+  observePanels();
+  idx();
+}
+let sortK='n',sortD=1;
+function idx(){
+  const rows=[...D.projects].sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortD);
+  const hb=(k,l)=>`<button data-k="${k}">${l}${sortK===k?(sortD>0?' ↓':' ↑'):''}</button>`;
+  $('#idx').innerHTML=`<div class="h"><span>${hb('n','No.')}</span><span>${hb('t','Project')}</span><span>${hb('k','Typology')}</span><span>${hb('loc','Location')}</span><span class="yr">${hb('y','Year')}</span></div>`+
+   rows.map(p=>`<a href="#${p.id}" data-c="${esc(coverSrc(p))}"><span>${pad(p.n)}</span><b>${esc(p.t)}</b><span>${esc(p.k)}</span><span>${esc(p.loc)}</span><span class="yr">${esc(p.y)}</span></a>`).join('');
+}
+let cur=[],curI=-1;
+function detail(i){
+  const P=D.projects,p=P[i],pages=boardsOf(p);
+  const next=P[(i+1)%P.length],k=`projects.${i}`;curI=i;
+  $('#v-detail').innerHTML=`<div class="hero">${coverImg(p,'',false)}<button class="upl ed" data-up="${k}.cover">Đổi ảnh bìa</button>
+   <div class="cap pad">${E('h1',k+'.t',p.t,'big')}<div class="side">${pad(p.n)} / ${pad(P.length)}<br>${editing?`${E('span',k+'.k',p.k)} · ${E('span',k+'.c',p.c)}`:esc([p.k,p.c].filter(Boolean).join(', '))}</div></div></div>
+   <div class="pad">
+    <p class="hint" style="padding-top:20px">Ô bên dưới: thông số dự án. "Card" = chữ nhỏ hiện ở danh sách dự án.</p>
+    <dl class="facts">${p.f.map((f,j)=>editing||String(f[1]).trim()?`<div>${E('dt',`${k}.f.${j}.0`,f[0])}<dd>${E('span',`${k}.f.${j}.1`,f[1])}${del(`${k}.f.${j}`)}</dd></div>`:'').join('')}</dl>
+    <div class="ed" style="gap:24px;flex-wrap:wrap;padding-top:16px;font-size:15px"><span>Card · địa điểm: ${E('span',k+'.loc',p.loc)}</span><span>Card · năm: ${E('span',k+'.y',p.y)}</span>${add(k+'.f','Thêm thông số')}</div>
+    <div class="row" style="border:0"><div class="lab"><a href="#works">← All projects</a></div>${E('p',k+'.d',p.d,'state')}</div>
+    <div class="boards">${pages.length?pages.map((b,j)=>`<div class="bwrap"><button data-j="${j}" aria-label="Open board ${j+1} of ${pages.length}"><img loading="${j<2?'eager':'lazy'}" src="${esc(b.src)}" alt="${esc(p.t)}, board ${j+1}"${b.j===undefined?' width="1820" height="910"':' style="aspect-ratio:auto"'}></button>${b.j!==undefined?del(`${k}.boards.${b.j}`):''}</div>`).join(''):'<div class="empty">Images coming soon</div>'}
+     <div><button class="upl ed" data-up="${k}.boards">+ Thêm ảnh / board</button></div></div>
+   </div>
+   <a class="next" href="#${next.id}">${coverImg(next)}<div class="cap pad"><small>Next project →</small><h2>${esc(next.t)}</h2></div></a>`;
+  cur=pages;
+  $('#track').innerHTML=pages.map(b=>`<figure><img loading="lazy" src="${esc(b.src)}" alt=""></figure>`).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const el=document.querySelector(`.panel[data-i="${a.dataset.jump}"]`);if(!el)return;const g=el.previousElementSibling;const st=$('#grid');const y=st.getBoundingClientRect().top+scrollY+(g?g.offsetTop+g.offsetHeight:0);lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})});
+let pio=null;
+function observePanels(){
+  if(pio)pio.disconnect();
+  pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const i=e.target.dataset.i;document.querySelectorAll('#pcount a').forEach(a=>a.classList.toggle('on',a.dataset.i===i))}else if(e.boundingClientRect.top>0)e.target.classList.remove('in')}),{threshold:.55});
+  document.querySelectorAll('.panel').forEach(el=>pio.observe(el));
+}
+function number(){D.projects.forEach((p,i)=>p.n=i+1)}
+function renderAll(){number();renderCV();renderWorks();if(curI>=0&&location.hash.slice(1)===D.projects[curI]?.id)detail(curI);if(editing)setEditable(true)}
+
+/* routing */
+const hd=document.querySelector('header');
+function hdr(){const h=document.querySelector('.view.on .hero');hd.classList.toggle('solid',!h||scrollY>h.offsetHeight-70)}
+function pc(){$('#pcount').classList.toggle('on',$('#v-works').classList.contains('on')&&$('#pcount').dataset.m==='grid')}
+function show(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='detail'?'works':v)));pc();
+}
+function route(){
+  if(editing)collect();
+  const h=location.hash.slice(1)||'cv';
+  if(h==='contact'){if(!document.querySelector('.view.on'))show('cv');lenis?lenis.scrollTo('#contact'):$('#contact').scrollIntoView();return}
+  const i=D.projects.findIndex(p=>p.id===h);
+  if(i>=0)detail(i);else curI=-1;
+  show(i>=0?'detail':(h==='works'?'works':'cv'));
+  if(editing)setEditable(true);
+  closeLb();if(lenis)lenis.scrollTo(0,{immediate:true,force:true});window.scrollTo(0,0);hdr();requestAnimationFrame(tick);
+}
+
+/* works view toggles */
+$('#idx').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;e.preventDefault();const k=b.dataset.k;sortD=sortK===k?-sortD:1;sortK=k;idx()});
+const peek=$('#peek');
+$('#idx').addEventListener('mousemove',e=>{const a=e.target.closest('a[data-c]');if(!a){peek.classList.remove('on');return}
+  const src=a.dataset.c;if(!src){peek.classList.remove('on');return}if(!peek.src.endsWith(src))peek.src=src;
+  peek.style.left=Math.min(e.clientX,innerWidth-380)+'px';peek.style.top=e.clientY+'px';peek.classList.add('on')});
+$('#idx').addEventListener('mouseleave',()=>peek.classList.remove('on'));
+function view(m){try{localStorage.setItem('pv',m)}catch(_){}
+  $('#grid').hidden=m!=='grid';$('#pcount').dataset.m=m;pc();$('#idx').hidden=m!=='idx';$('#tg-grid').classList.toggle('on',m==='grid');$('#tg-idx').classList.toggle('on',m==='idx');peek.classList.remove('on')}
+$('#tg-grid').onclick=()=>view('grid');$('#tg-idx').onclick=()=>view('idx');
+
+/* lightbox */
+const lb=$('#lb'),track=$('#track');let at=0;
+function go(j){at=Math.max(0,Math.min(cur.length-1,j));track.scrollTo({left:at*track.clientWidth});$('#lbc').textContent=`${at+1} / ${cur.length}`}
+function openLb(j){lenis&&lenis.stop();lb.classList.add('on');document.body.style.overflow='hidden';requestAnimationFrame(()=>go(j));$('#lbx').focus()}
+function closeLb(){lenis&&lenis.start();lb.classList.remove('on');document.body.style.overflow=''}
+$('#v-detail').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b&&!editing)openLb(+b.dataset.j)});
+$('#lbx').onclick=closeLb;$('#lbp').onclick=()=>go(at-1);$('#lbn').onclick=()=>go(at+1);
+track.addEventListener('scroll',()=>{const j=Math.round(track.scrollLeft/track.clientWidth);if(j!==at&&j<cur.length){at=j;$('#lbc').textContent=`${at+1} / ${cur.length}`}},{passive:true});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')go(at-1);if(e.key==='ArrowRight')go(at+1)});
+
+/* edit mode */
+let editing=false,db=null,snapshot=null;
+const getP=(path)=>path.split('.').reduce((o,k)=>o?.[k],D);
+function setP(path,v){const ks=path.split('.'),last=ks.pop();const o=ks.reduce((o,k)=>o?.[k],D);if(o&&last in o)o[last]=v}
+function collect(){document.querySelectorAll('[data-p]').forEach(el=>setP(el.dataset.p,el.textContent.replace(/\s+/g,' ').trim()))}
+function setEditable(on){document.querySelectorAll('[data-p]').forEach(el=>{if(on){el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.contentEditable='true'}else el.removeAttribute('contenteditable')})}
+function clean(){
+  const nonEmpty=a=>Array.isArray(a)?a.some(x=>Array.isArray(x)?nonEmpty(x):String(x).trim()):String(a).trim();
+  ['edu','exp','ach','sw','lang'].forEach(k=>D[k]=D[k].filter(nonEmpty));
+  ['studio','interests'].forEach(k=>D[k]=D[k].filter(x=>String(x).trim()));
+  D.exp.forEach(e=>e[2]=e[2].filter(x=>String(x).trim()));
+  D.projects.forEach(p=>p.f=p.f.filter(nonEmpty));
+}
+function startEdit(){snapshot=JSON.stringify(D);editing=true;document.body.classList.add('editing');renderAll();msg('Bấm vào chữ có khung nét đứt để sửa. Ô để trống sẽ bị xoá khi lưu.')}
+function stopEdit(){editing=false;document.body.classList.remove('editing');setEditable(false)}
+function msg(t){$('#edmsg').textContent=t}
+document.addEventListener('click',e=>{
+  if(!editing)return;
+  const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+  if(a||d){e.preventDefault();collect();
+    if(a){const path=a.dataset.add,arr=getP(path),tpl={edu:['Year','School','Major'],exp:['Time','Role',['What you did']],ach:['Date','Award','Result'],sw:['Software','Level'],lang:['Language','Level'],studio:'Skill',interests:'Interest'};
+      const key=path.split('.').pop();arr.push(JSON.parse(JSON.stringify(tpl[path]??(key==='f'?['Label','Value']:'New point'))))}
+    else{const ks=d.dataset.del.split('.'),i=+ks.pop();getP(ks.join('.')).splice(i,1)}
+    renderAll();return}
+  if(e.target.closest('[data-p]')&&e.target.closest('a'))e.preventDefault();
+},true);
+document.addEventListener('keydown',e=>{if(editing&&e.key==='Enter'&&e.target.closest?.('[data-p]')){e.preventDefault();e.target.blur()}});
+let assets=null;
+const fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='image/*';fileIn.hidden=true;document.body.appendChild(fileIn);
+async function shrink(f){try{const bm=await createImageBitmap(f);const sc=Math.min(1,2400/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/webp',.85))}catch(_){return f}}
+document.addEventListener('click',async e=>{
+  const u=e.target.closest('[data-up]');if(!u||!editing)return;e.preventDefault();e.stopPropagation();
+  if(!assets){msg('Trang này chưa cho phép tải ảnh ở chế độ xem hiện tại.');return}
+  const path=u.dataset.up,multi=path.endsWith('.boards');fileIn.multiple=multi;
+  fileIn.onchange=async()=>{const fs=[...fileIn.files];fileIn.value='';if(!fs.length)return;collect();
+    try{for(let i=0;i<fs.length;i++){msg(`Đang tải ảnh ${i+1}/${fs.length}…`);const r=await assets.upload(await shrink(fs[i]));
+      if(multi){const pr=getP(path.slice(0,-7));(pr.boards=pr.boards||[]).push(r.id)}else setP2(path,r.id)}
+      msg('Đã tải ảnh. Nhớ bấm Lưu.');renderAll()}catch(err){msg('Tải ảnh lỗi: '+(err?.message||'thử lại'))}};
+  fileIn.click();
+},true);
+function setP2(path,v){const ks=path.split('.'),last=ks.pop();const o=ks.length?getP(ks.join('.')):D;if(o)o[last]=v}
+$('#edbtn').onclick=startEdit;
+$('#edcancel').onclick=()=>{D=JSON.parse(snapshot);stopEdit();renderAll()};
+$('#edsave').onclick=async()=>{
+  collect();clean();
+  const btn=$('#edsave');btn.disabled=true;msg('Đang lưu…');
+  try{await db.doc('content/site-thaian').set({json:JSON.stringify(D),saved:Date.now()});stopEdit();renderAll();msg('Đã lưu.');flash('Đã lưu. Mọi người xem trang sẽ thấy bản mới.')}
+  catch(err){msg('Chưa lưu được: '+(err?.message||'bạn không có quyền sửa trang này')+'. Thử lại sau.')}
+  btn.disabled=false;
+};
+function flash(t){const n=document.createElement('div');n.textContent=t;n.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#111;color:#fff;padding:12px 18px;border-radius:999px;font-size:15px';document.body.appendChild(n);setTimeout(()=>n.remove(),3200)}
+
+function merge(saved){
+  if(!saved||typeof saved!=='object')return;
+  const out=JSON.parse(JSON.stringify(DEF));
+  for(const k of Object.keys(out)){if(k==='projects')continue;if(saved[k]!==undefined&&typeof saved[k]===typeof out[k])out[k]=saved[k]}
+  if(Array.isArray(saved.projects))out.projects=out.projects.map(p=>{const s=saved.projects.find(x=>x&&x.id===p.id)||{};
+    const r={...p};for(const f of ['t','k','c','loc','y','d','cover'])if(typeof s[f]==='string')r[f]=s[f];if(Array.isArray(s.boards))r.boards=s.boards.filter(x=>typeof x==='string');if(Array.isArray(s.f))r.f=s.f.filter(Array.isArray).map(x=>[String(x[0]??''),String(x[1]??'')]);return r});
+  D=out;
+}
+async function initData(){
+  if(!window.claude?.use)return;
+  try{
+    db=await window.claude.use('db');
+    const user=await window.claude.use('user');assets=await window.claude.use('assets').catch(()=>null);
+    if(db){
+      let done=false;const t=setTimeout(()=>{done=true},10000);
+      db.doc('content/site-thaian').onSnapshot(s=>{clearTimeout(t);if(editing)return;const v=typeof s?.data==='function'?s.data():(s?.data??s);if(v?.json){try{merge(JSON.parse(v.json));renderAll()}catch(_){}}},()=>clearTimeout(t));
+    }
+    const can=user?((await user.isOwner())||(await user.canEdit())||(await user.can?.('data.write'))===true):false;
+    if(db&&can)$('#edbtn').hidden=false;
+  }catch(_){}
+}
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;
+try{if(!RM&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.9,smoothWheel:true});lenis.on('scroll',tick);const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(_){lenis=null}
+function tick(){hdr();if(!$('#v-works').classList.contains('on')||$('#grid').hidden)return;
+  const ps=document.querySelectorAll('.panel'),H=innerHeight;
+  ps.forEach((el,i)=>{const nx=ps[i+1];const top=el.getBoundingClientRect().top;
+    const e=Math.max(0,Math.min(1,top/H));const k=nx?Math.max(0,Math.min(1,1-nx.getBoundingClientRect().top/H)):0;
+    el.style.setProperty('--e',e.toFixed(4));el.style.setProperty('--k',k.toFixed(4))})}
+addEventListener('scroll',()=>{if(!lenis)tick()},{passive:true});addEventListener('resize',tick);
+addEventListener('hashchange',route);
+try{view(localStorage.getItem('pv')||'grid')}catch(_){view('grid')}
+number();renderCV();renderWorks();route();
+initData();
+}
+</script>
+</body>
+</html>
