@@ -68,7 +68,7 @@ nav a.on,nav a:hover{opacity:1}
 .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
 .portrait,.noimg{display:grid;place-items:center;font:300 40px "Josefin Sans",sans-serif;color:var(--mute);background:var(--soft)}
 .portrait{width:clamp(110px,13vw,180px);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
-.hero .noimg{position:absolute;inset:0;background:#2a2a2a;font-size:0}
+.hero .noimg,.next .noimg{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#2c2c2c,#121212);font-size:0}
 .ph .noimg{width:100%;height:100%;font-size:22px;text-align:center;padding:16px}
 .upl{all:unset;cursor:pointer;font-size:14px;background:#2f7cf6;color:#fff;border-radius:999px;padding:0 16px;min-height:40px;align-items:center}
 .hero .upl{position:absolute;z-index:2;top:84px;right:max(4vw,16px)}
@@ -236,21 +236,12 @@ const DEF={
  lang:[["Vietnamese", "Native"], ["English", "CEFR B2"]],
  interests:["Creative arts", "Reading", "Illustration, visual architecture", "Travelling", "Photography"],
  projects:[
- {id:'tay-nguyen-catholic-museum',img:1,t:'Tay Nguyen Catholic Museum',k:'Museum',c:'Graduation project',loc:'Dalat',y:'2025',from:4,to:24,
-  f:[['Status','Graduation project'],['Year','07/2025'],['Typology','Catholic museum'],['Location','Ward 8, Dalat City'],['Land area','4.5 ha'],['Recognition','Tamayouz Award 2025, Top 100']],
-  d:'Tay Nguyen Catholic Museum is located within a natural forest landscape, where architecture is conceived as an extension of the site. The large roof forms are inspired by traditional longhouses and communal spaces of the Central Highlands, combined with a ceremonial central plaza. The project aims to honor religious values, local culture, and the harmonious relationship between architecture, people, and nature.'},
- {id:'martial-arts-center',img:2,t:'Martial Arts Center',k:'Arena',c:'Academic project',loc:'Ho Chi Minh City',y:'2024',from:25,to:33,
-  f:[['Status','4th year project'],['Year','05/2024'],['Typology','Arena'],['Location','Rach Chiec, District 9, Ho Chi Minh City'],['Land area','5 ha']],
-  d:'The Martial Arts Center, inspired by the image of a cultural boat, embodies the spirit of preserving and sharing martial arts. With a flat roof and a lifted façade envelope, the building forms a modern, recognizable silhouette on the Rạch Chiếc canal. It serves as both a training space and a cultural hub, connecting people with nature and the heritage of martial arts.'},
- {id:'terraces-hotel',img:3,t:'Terraces Hotel',k:'Hotel',c:'Academic project',loc:'Ho Chi Minh City',y:'2024',from:34,to:40,
-  f:[['Status','5th year project'],['Year','11/2024'],['Typology','Urban hotel'],['Location','Phu My Hung, District 7, Ho Chi Minh City'],['Land area','1.5 ha']],
-  d:'Terraces Hotel is an urban hotel in Phu My Hung, South Saigon, where modern city life meets the riverside landscape. Inspired by stepped terraces, the design creates cascading layers from the podium to the tower, forming active landscape spaces and opening views toward the city and the river.'},
- {id:'project-04',t:'Project 04',k:'',c:'',loc:'',y:'',from:0,to:-1,img:0,
-  f:[['Status',''],['Year',''],['Typology',''],['Location',''],['Land area','']],d:''},
- {id:'project-05',t:'Project 05',k:'',c:'',loc:'',y:'',from:0,to:-1,img:0,
-  f:[['Status',''],['Year',''],['Typology',''],['Location',''],['Land area','']],d:''},
- {id:'project-06',t:'Project 06',k:'',c:'',loc:'',y:'',from:0,to:-1,img:0,
-  f:[['Status',''],['Year',''],['Typology',''],['Location',''],['Land area','']],d:''},
+ {"id": "neighbourhood-unit", "t": "Neighbourhood Unit", "k": "Urban planning", "c": "University project, Urban Planning major", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "f": [["Status", "University project, Urban Planning major"], ["Year", "2025"], ["Typology", "Urban planning"], ["Location", "Ho Chi Minh City"]], "d": ""},
+ {"id": "childrens-library", "t": "Children’s Library", "k": "Library", "c": "University project, Architecture major", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "f": [["Status", "University project, Architecture major"], ["Year", "2025"], ["Typology", "Library"], ["Location", "Ho Chi Minh City"]], "d": ""},
+ {"id": "public-park", "t": "Public Park", "k": "Urban planning", "c": "University project, Urban Planning major", "loc": "Vung Tau", "y": "2026", "from": 0, "to": -1, "img": 0, "f": [["Status", "University project, Urban Planning major"], ["Year", "2026"], ["Typology", "Urban planning"], ["Location", "Vung Tau"]], "d": ""},
+ {"id": "international-kindergarten", "t": "International Kindergarten", "k": "Kindergarten", "c": "University project, Architecture major", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "f": [["Status", "University project, Architecture major"], ["Year", "2025"], ["Typology", "Kindergarten"], ["Location", "Ho Chi Minh City"]], "d": ""},
+ {"id": "toto-competition", "t": "TOTO Competition", "k": "Competition", "c": "Design competition", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "f": [["Status", "Design competition"], ["Year", "2025"], ["Typology", "Competition"], ["Location", "Ho Chi Minh City"]], "d": ""},
+ {"id": "uah-scientific-research", "t": "Student Scientific Research, UAH", "k": "Research", "c": "Student scientific research", "loc": "Cu Chi", "y": "2026", "from": 0, "to": -1, "img": 0, "f": [["Status", "Student scientific research"], ["Year", "2026"], ["Typology", "Research"], ["Location", "Cu Chi"]], "d": ""}
  ]};
 let D=JSON.parse(JSON.stringify(DEF));
 const $=s=>document.querySelector(s);
@@ -326,7 +317,7 @@ function detail(i){
     <p class="hint" style="padding-top:20px">Ô bên dưới: thông số dự án. "Card" = chữ nhỏ hiện ở danh sách dự án.</p>
     <dl class="facts">${p.f.map((f,j)=>editing||String(f[1]).trim()?`<div>${E('dt',`${k}.f.${j}.0`,f[0])}<dd>${E('span',`${k}.f.${j}.1`,f[1])}${del(`${k}.f.${j}`)}</dd></div>`:'').join('')}</dl>
     <div class="ed" style="gap:24px;flex-wrap:wrap;padding-top:16px;font-size:15px"><span>Card · địa điểm: ${E('span',k+'.loc',p.loc)}</span><span>Card · năm: ${E('span',k+'.y',p.y)}</span>${add(k+'.f','Thêm thông số')}</div>
-    <div class="row" style="border:0"><div class="lab"><a href="#works">← All projects</a></div>${E('p',k+'.d',p.d,'state')}</div>
+    ${editing||p.d?`<div class="row" style="border:0"><div class="lab"><a href="#works">← All projects</a></div>${E('p',k+'.d',p.d,'state')}</div>`:`<div style="padding-block:28px"><a class="lab" href="#works">← All projects</a></div>`}
     <div class="boards">${pages.length?pages.map((b,j)=>`<div class="bwrap"><button data-j="${j}" aria-label="Open board ${j+1} of ${pages.length}"><img loading="${j<2?'eager':'lazy'}" src="${esc(b.src)}" alt="${esc(p.t)}, board ${j+1}"${b.j===undefined?' width="1820" height="910"':' style="aspect-ratio:auto"'}></button>${b.j!==undefined?del(`${k}.boards.${b.j}`):''}</div>`).join(''):'<div class="empty">Images coming soon</div>'}
      <div><button class="upl ed" data-up="${k}.boards">+ Thêm ảnh / board</button></div></div>
    </div>
@@ -466,7 +457,7 @@ function tick(){hdr();if(!$('#v-works').classList.contains('on')||$('#grid').hid
   ps.forEach((el,i)=>{const nx=ps[i+1];const top=el.getBoundingClientRect().top;
     const e=Math.max(0,Math.min(1,top/H));const k=nx?Math.max(0,Math.min(1,1-nx.getBoundingClientRect().top/H)):0;
     el.style.setProperty('--e',e.toFixed(4));el.style.setProperty('--k',k.toFixed(4))})}
-addEventListener('scroll',()=>{if(!lenis)tick()},{passive:true});addEventListener('resize',tick);
+addEventListener('scroll',()=>{hdr();if(!lenis)tick()},{passive:true});addEventListener('resize',tick);
 addEventListener('hashchange',route);
 try{view(localStorage.getItem('pv')||'grid')}catch(_){view('grid')}
 number();renderCV();renderWorks();route();
