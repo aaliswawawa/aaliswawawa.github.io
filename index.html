@@ -217,7 +217,7 @@ body.editing{padding-bottom:80px}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Board viewer">
   <button class="x" id="lbx" aria-label="Close">Close ✕</button>
   <div class="track" id="track" data-lenis-prevent></div>
-  <div class="bar"><button id="lbp" aria-label="Previous board">← Prev</button><span id="lbc"></span><button id="lbn" aria-label="Next board">Next →</button></div>
+  <div class="bar"><button id="lbp" aria-label="Previous board">← Prev</button><span><span id="lbc"></span> <a id="lbfull" target="_blank" rel="noopener" style="margin-left:16px;text-decoration:underline" hidden>Full resolution ↗</a></span><button id="lbn" aria-label="Next board">Next →</button></div>
 </div>
 
 <button class="edbtn" id="edbtn" hidden>✎ Edit</button>
@@ -240,7 +240,7 @@ const DEF={
  {"id": "childrens-library", "t": "Children’s Library", "k": "Library", "c": "University project, Architecture major", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "f": [["Status", "University project, Architecture major"], ["Year", "2025"], ["Typology", "Library"], ["Location", "Ho Chi Minh City"]], "d": ""},
  {"id": "public-park", "t": "Public Park", "k": "Urban planning", "c": "University project, Urban Planning major", "loc": "Vung Tau", "y": "2026", "from": 0, "to": -1, "img": 0, "f": [["Status", "University project, Urban Planning major"], ["Year", "2026"], ["Typology", "Urban planning"], ["Location", "Vung Tau"]], "d": ""},
  {"id": "international-kindergarten", "t": "International Kindergarten", "k": "Kindergarten", "c": "University project, Architecture major", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "f": [["Status", "University project, Architecture major"], ["Year", "2025"], ["Typology", "Kindergarten"], ["Location", "Ho Chi Minh City"]], "d": ""},
- {"id": "toto-competition", "t": "TOTO Competition", "k": "Competition", "c": "Design competition", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "f": [["Status", "Design competition"], ["Year", "2025"], ["Typology", "Competition"], ["Location", "Ho Chi Minh City"]], "d": ""},
+ {"id": "toto-competition", "t": "TOTO Competition", "k": "Competition", "c": "TOTO Design Competition 2025", "loc": "Ho Chi Minh City", "y": "2025", "from": 0, "to": -1, "img": 0, "coverUrl": "img/toto/toto-cover.jpg", "pics": [{"src": "img/toto/toto-2400.jpg", "full": "img/toto/toto-full.jpg", "w": 2400, "h": 3398}], "f": [["Status", "Design competition"], ["Year", "2025"], ["Theme", "Commons Space: Transitions of Living Forms"], ["Typology", "Floating public space"], ["Location", "Rach Sang canal, District 8, Ho Chi Minh City"]], "d": "Flooding along Ho Chi Minh City’s canals has become a pressing problem: heavy rain and high tides leave canal-side neighbourhoods underwater, damage homes and wear down the quality of daily life. These communities live with a double insecurity: a lack of “land”, as shared space is scarce, encroached and unstable, and a lack of safety from “water”, as life is shaped by every seasonal high tide. Our answer is a “substrate”: floating platforms on the canal made of modules that can be assembled, moved and recombined. The module is not the shared thing itself; it is the base on which mutually beneficial activities take root: a meeting place in the afternoon, a space for neighbourhood events, a playground, a garden, a refuge when the water rises."},
  {"id": "uah-scientific-research", "t": "Student Scientific Research, UAH", "k": "Research", "c": "Student scientific research", "loc": "Cu Chi", "y": "2026", "from": 0, "to": -1, "img": 0, "f": [["Status", "Student scientific research"], ["Year", "2026"], ["Typology", "Research"], ["Location", "Cu Chi"]], "d": ""}
  ]};
 let D=JSON.parse(JSON.stringify(DEF));
@@ -252,9 +252,9 @@ const del=path=>`<button class="delb ed" data-del="${path}" aria-label="Remove">
 const add=(path,label)=>`<button class="addb ed" data-add="${path}">+ ${label}</button>`;
 const telOf=s=>String(s).replace(/[^\d+]/g,'');
 const blob=id=>'/_blob/'+encodeURIComponent(id);
-const coverSrc=p=>p.cover?blob(p.cover):(p.img?`img/cover/${p.img}.webp`:'');
+const coverSrc=p=>p.cover?blob(p.cover):(p.coverUrl||(p.img?`img/cover/${p.img}.webp`:''));
 const coverImg=(p,cls='',lazy=true)=>{const s=coverSrc(p);return s?`<img ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}">`:`<div class="noimg">${esc(p.t)}<br><small>Coming soon</small></div>`};
-const boardsOf=p=>{const r=[];for(let n=p.from;n<=p.to;n++)r.push({src:`img/pages/p${pad(n)}.webp`});(p.boards||[]).forEach((id,j)=>r.push({src:blob(id),j}));return r};
+const boardsOf=p=>{const r=[];for(let n=p.from;n<=p.to;n++)r.push({src:`img/pages/p${pad(n)}.webp`});(p.pics||[]).forEach(o=>r.push({src:o.src,full:o.full,w:o.w,h:o.h}));(p.boards||[]).forEach((id,j)=>r.push({src:blob(id),j}));return r};
 const safeUrl=u=>/^https:\/\//.test(u)?u:'#';
 
 function renderCV(){
@@ -318,7 +318,7 @@ function detail(i){
     <dl class="facts">${p.f.map((f,j)=>editing||String(f[1]).trim()?`<div>${E('dt',`${k}.f.${j}.0`,f[0])}<dd>${E('span',`${k}.f.${j}.1`,f[1])}${del(`${k}.f.${j}`)}</dd></div>`:'').join('')}</dl>
     <div class="ed" style="gap:24px;flex-wrap:wrap;padding-top:16px;font-size:15px"><span>Card · địa điểm: ${E('span',k+'.loc',p.loc)}</span><span>Card · năm: ${E('span',k+'.y',p.y)}</span>${add(k+'.f','Thêm thông số')}</div>
     ${editing||p.d?`<div class="row" style="border:0"><div class="lab"><a href="#works">← All projects</a></div>${E('p',k+'.d',p.d,'state')}</div>`:`<div style="padding-block:28px"><a class="lab" href="#works">← All projects</a></div>`}
-    <div class="boards">${pages.length?pages.map((b,j)=>`<div class="bwrap"><button data-j="${j}" aria-label="Open board ${j+1} of ${pages.length}"><img loading="${j<2?'eager':'lazy'}" src="${esc(b.src)}" alt="${esc(p.t)}, board ${j+1}"${b.j===undefined?' width="1820" height="910"':' style="aspect-ratio:auto"'}></button>${b.j!==undefined?del(`${k}.boards.${b.j}`):''}</div>`).join(''):'<div class="empty">Images coming soon</div>'}
+    <div class="boards">${pages.length?pages.map((b,j)=>`<div class="bwrap"><button data-j="${j}" aria-label="Open board ${j+1} of ${pages.length}"><img loading="${j<2?'eager':'lazy'}" src="${esc(b.src)}" alt="${esc(p.t)}, board ${j+1}"${b.w?` width="${b.w}" height="${b.h}" style="aspect-ratio:auto"`:b.j===undefined?' width="1820" height="910"':' style="aspect-ratio:auto"'}></button>${b.j!==undefined?del(`${k}.boards.${b.j}`):''}</div>`).join(''):'<div class="empty">Images coming soon</div>'}
      <div><button class="upl ed" data-up="${k}.boards">+ Thêm ảnh / board</button></div></div>
    </div>
    <a class="next" href="#${next.id}">${coverImg(next)}<div class="cap pad"><small>Next project →</small><h2>${esc(next.t)}</h2></div></a>`;
@@ -367,12 +367,12 @@ $('#tg-grid').onclick=()=>view('grid');$('#tg-idx').onclick=()=>view('idx');
 
 /* lightbox */
 const lb=$('#lb'),track=$('#track');let at=0;
-function go(j){at=Math.max(0,Math.min(cur.length-1,j));track.scrollTo({left:at*track.clientWidth});$('#lbc').textContent=`${at+1} / ${cur.length}`}
+function go(j){at=Math.max(0,Math.min(cur.length-1,j));track.scrollTo({left:at*track.clientWidth});$('#lbc').textContent=`${at+1} / ${cur.length}`;const f=cur[at]?.full;const L=$('#lbfull');L.hidden=!f;if(f)L.href=f}
 function openLb(j){lenis&&lenis.stop();lb.classList.add('on');document.body.style.overflow='hidden';requestAnimationFrame(()=>go(j));$('#lbx').focus()}
 function closeLb(){lenis&&lenis.start();lb.classList.remove('on');document.body.style.overflow=''}
 $('#v-detail').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b&&!editing)openLb(+b.dataset.j)});
 $('#lbx').onclick=closeLb;$('#lbp').onclick=()=>go(at-1);$('#lbn').onclick=()=>go(at+1);
-track.addEventListener('scroll',()=>{const j=Math.round(track.scrollLeft/track.clientWidth);if(j!==at&&j<cur.length){at=j;$('#lbc').textContent=`${at+1} / ${cur.length}`}},{passive:true});
+track.addEventListener('scroll',()=>{const j=Math.round(track.scrollLeft/track.clientWidth);if(j!==at&&j<cur.length){at=j;$('#lbc').textContent=`${at+1} / ${cur.length}`;const f=cur[at]?.full;$('#lbfull').hidden=!f;if(f)$('#lbfull').href=f}},{passive:true});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')go(at-1);if(e.key==='ArrowRight')go(at+1)});
 
 /* edit mode */
