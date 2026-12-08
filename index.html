@@ -213,7 +213,9 @@ body.editing{padding-bottom:80px}
 .hint{display:none;margin:0 0 8px;font-size:14px;color:var(--mute)}body.editing .hint{display:block}
 .fit.cut{background:radial-gradient(ellipse at 50% 42%,#2e2e2e,#121212 75%)}
 .fit.cut .fg{filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
-.hero .fit.cut .fg,.panel .fit.cut .fg,.next .fit.cut .fg{inset:clamp(64px,9vh,90px) max(3vw,12px) clamp(130px,20vh,210px)!important;width:calc(100% - 2*max(3vw,12px))!important;height:calc(100% - clamp(64px,9vh,90px) - clamp(130px,20vh,210px))!important}
+.hero .fit.cut .fg,.panel .fit.cut .fg,.next .fit.cut .fg{inset:clamp(44px,6vh,60px) 1vw 1vh!important;width:98vw!important;height:calc(100% - clamp(44px,6vh,60px) - 1vh)!important}
+.hero:has(.fit.cut)::after,.panel:has(.fit.cut)::after{background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 38%)}
+@media (max-aspect-ratio:1/1){.hero .fit.cut .fg,.panel .fit.cut .fg{inset:0 auto 0 -6vw!important;width:112vw!important;height:100%!important}}
 .teaser .fit.cut .fg{inset:4%!important;width:92%!important;height:92%!important}
 </style>
 </head>
