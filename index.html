@@ -36,6 +36,7 @@ header.solid{color:var(--ink);background:var(--bg);border-bottom:1px solid var(-
 nav{display:flex;gap:clamp(12px,3vw,36px)}
 nav a{font-size:15px;min-height:44px;display:inline-flex;align-items:center;opacity:.7}
 nav a.on,nav a:hover{opacity:1}
+.lng{all:unset;cursor:pointer;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:4px;letter-spacing:.04em}.lng span{opacity:.5;transition:opacity .2s}.lng span.on{opacity:1;font-weight:600}.lng:hover span{opacity:.85}.lng span.on{opacity:1}.lng:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
 .view{display:none}.view.on{display:block;animation:fade .6s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.view.on{animation:none}*{scroll-behavior:auto!important}}
@@ -202,6 +203,7 @@ footer .f2 a:hover{color:var(--ink)}
 @media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}.pimg{min-height:0;aspect-ratio:4/5;max-height:78svh;margin-top:68px}.itxt{padding-top:28px}}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.li{grid-template-columns:minmax(0,1fr)}.li .r{text-align:left}.prof{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){header{gap:10px}.brand{font-size:14px;white-space:nowrap}nav{gap:12px}nav a{font-size:14px}}
+nav a{white-space:nowrap}@media(max-width:480px){.brand{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}nav{flex:none;gap:10px}nav a,.lng{font-size:13px}}
 @media(max-width:560px){.grid,.teaser,.cols{grid-template-columns:minmax(0,1fr)}.idx .h span:nth-child(3),.idx a span:nth-child(3){display:none}.idx .h,.idx a{grid-template-columns:2.2em minmax(0,1fr) 4.5em}.hero .side{display:none}}
 /* edit mode */
 .edbtn{position:fixed;right:max(4vw,16px);bottom:20px;z-index:40;font:500 15px "Be Vietnam Pro",sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.2)}
@@ -229,15 +231,15 @@ body.editing{padding-bottom:80px}
 <body>
 <header class="pad">
   <a class="brand" href="#cv" data-name>Phạm Nguyễn Thái An</a>
-  <nav><a href="#cv" data-v="cv">Profile</a><a href="#works" data-v="works">Projects</a><a href="#contact" data-v="contact">Contact</a></nav>
+  <nav><a href="#cv" data-v="cv" data-t="profile">Profile</a><a href="#works" data-v="works" data-t="projects">Projects</a><a href="#contact" data-v="contact" data-t="contact">Contact</a><button class="lng" id="lng" type="button" aria-label="Switch language / Đổi ngôn ngữ"><span data-l="en">EN</span><span aria-hidden="true">/</span><span data-l="vi">VI</span></button></nav>
 </header>
 
 <main>
 <section class="view" id="v-cv"></section>
 <section class="view" id="v-works">
   <div class="pad">
-    <div class="whead"><h1 class="big">Projects</h1>
-      <div class="tog"><button id="tg-grid" class="on">Scroll</button><button id="tg-idx">Index</button></div></div>
+    <div class="whead"><h1 class="big" data-t="projects">Projects</h1>
+      <div class="tog"><button id="tg-grid" class="on" data-t="scroll">Scroll</button><button id="tg-idx" data-t="index">Index</button></div></div>
     <p class="hint">Tên, loại hình, địa điểm và năm của dự án sửa trong trang chi tiết của từng dự án.</p>
     <div class="idx" id="idx" hidden></div>
   </div>
@@ -251,9 +253,9 @@ body.editing{padding-bottom:80px}
 <footer class="pad" id="contact"></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Board viewer">
-  <button class="x" id="lbx" aria-label="Close">Close ✕</button>
+  <button class="x" id="lbx" aria-label="Close" data-t="close">Close ✕</button>
   <div class="track" id="track" data-lenis-prevent></div>
-  <div class="bar"><button id="lbp" aria-label="Previous board">← Prev</button><span><span id="lbc"></span> <a id="lbfull" target="_blank" rel="noopener" style="margin-left:16px;text-decoration:underline" hidden>Full resolution ↗</a></span><button id="lbn" aria-label="Next board">Next →</button></div>
+  <div class="bar"><button id="lbp" aria-label="Previous board" data-t="prev">← Prev</button><span><span id="lbc"></span> <a id="lbfull" target="_blank" rel="noopener" style="margin-left:16px;text-decoration:underline" hidden data-t="fullres">Full resolution ↗</a></span><button id="lbn" aria-label="Next board" data-t="nextB">Next →</button></div>
 </div>
 
 <button class="edbtn" id="edbtn" hidden>✎ Edit</button>
@@ -278,7 +280,199 @@ const DEF={
  {"id": "toto-competition", "t": "Substrate", "k": "Competition", "c": "TOTO Design Competition 2025", "loc": "Rach Sang canal, District 8, HCMC", "y": "2025", "from": 0, "to": -1, "img": 0, "coverFit": "contain", "coverUrl": "img/toto/toto-cover-both.jpg", "f": [["Status", "Design competition"], ["Year", "2025"], ["Theme", "Commons Space: Transitions of Living Forms"], ["Typology", "Floating public space"], ["Location", "Rach Sang canal, District 8, Ho Chi Minh City"]], "d": "Flooding along Ho Chi Minh City’s canals has become a pressing problem: heavy rain and high tides leave canal-side neighbourhoods underwater, damage homes and wear down the quality of daily life. These communities live with a double insecurity: a lack of “land”, as shared space is scarce, encroached and unstable, and a lack of safety from “water”, as life is shaped by every seasonal high tide. Our answer is a “substrate”: floating platforms on the canal made of modules that can be assembled, moved and recombined. The module is not the shared thing itself; it is the base on which mutually beneficial activities take root: a meeting place in the afternoon, a space for neighbourhood events, a playground, a garden, a refuge when the water rises.", "layout": [[{"src": "img/toto/story.jpg", "full": "img/toto/story-full.jpg", "w": 2400, "h": 1018, "cap": "Design story: flooding and living conditions along the Rach Sang canal"}], [{"src": "img/toto/concept.jpg", "full": "img/toto/concept-full.jpg", "w": 1400, "h": 2025, "cap": "Flood analysis, design goals and concept"}, {"src": "img/toto/substrate.jpg", "full": "img/toto/substrate-full.jpg", "w": 1400, "h": 1512, "cap": "Substrate: modules and sectional perspective"}, {"src": "img/toto/users.jpg", "full": "img/toto/users-full.jpg", "w": 1400, "h": 2178, "cap": "Users and module structure"}], [{"src": "img/toto/dry.jpg", "full": "img/toto/dry-full.jpg", "w": 1400, "h": 1159, "cap": "Dry season"}, {"src": "img/toto/rain.jpg", "full": "img/toto/rain-full.jpg", "w": 1400, "h": 1160, "cap": "Rainy season"}], [{"src": "img/toto/toto-2400.jpg", "full": "img/toto/toto-full.jpg", "w": 2400, "h": 3398, "cap": "Full competition board", "mw": "50%"}]], "paper": "#f6f1ed"},
  {"id": "uah-scientific-research", "t": "Agricultural Urbanism for Binh My", "k": "Scientific research", "c": "Student scientific research, Third Prize at university level, UAH", "loc": "Binh My commune, HCMC", "y": "2026", "from": 0, "to": -1, "f": [["Status", "Student scientific research"], ["Result", "Third Prize, university level"], ["Faculty", "Faculty of Planning, University of Architecture HCMC"], ["Advisors", "Dr. Arch. Pham Ngoc Tuan, Arch. Ngo Thanh Tam"], ["Team", "Cao Dang Khoi, Nguyen Nguyen Phuong, Pham Nguyen Thai An, Phan Thi Ngoc Han, Tran Ha My"], ["Year", "2026"], ["Typology", "Spatial development planning"], ["Location", "Binh My commune, Ho Chi Minh City"], ["Study area", "~5,444 ha"], ["Horizon", "Analysis 2010–2025, proposal to 2040, vision 2060"]], "d": "This research applies the agricultural urbanism (AU) model to spatial development planning for Binh My, a peri-urban commune in the northwest of Ho Chi Minh City along 21.72 km of the Saigon River. It responds to three pressures on the urban fringe: the loss of farmland, a fading local identity and precarious farming livelihoods. Drawing on nine AU theories and four international case studies (Songzhuang in Beijing, Lim Chu Kang in Singapore, Serenbe in Georgia and Southlands in Tsawwassen), the team built a localized framework for Vietnam: three layers, five zones and seven components, measured by three hard and six soft standards and reconciled with Vietnamese law (Land Law 2024 and Resolution 111/2025). Site analysis of the commune’s canals, orchards, cultural heritage and resident surveys then fed a zoning proposal with four functional zones: specialized agriculture (42%), interspersed residential (20%), transit-oriented high-density hubs (15%) and an industrial core (13%). The proposal moves the commune from encroachment to integration, building higher to preserve wider, giving a structure for the future of peri-urban living. The research won Third Prize at university level.", "coverUrl": "img/au/au-cover-v2.jpg", "layout": [[{"cap": "AU model: 3-layer structure", "full": "img/au/p20-full.jpg", "src": "img/au/p20.jpg", "w": 1800, "h": 896}, {"cap": "AU Vietnam, Binh My criteria framework", "full": "img/au/p40-full.jpg", "src": "img/au/p40.jpg", "w": 1800, "h": 896}], [{"cap": "Relationship between functional spatial components", "full": "img/au/p22-full.jpg", "src": "img/au/p22.jpg", "w": 1800, "h": 896}, {"cap": "AU modules: 3 layers, 5 functions, 7 components", "full": "img/au/p24-full.jpg", "src": "img/au/p24.jpg", "w": 1800, "h": 896}], [{"cap": "Proposed standards: 3 hard, 6 soft, land share by zone", "full": "img/au/standards-full.jpg", "src": "img/au/standards.jpg", "w": 1800, "h": 1000}], [{"cap": "Site analysis: location and regional connectivity", "full": "img/au/p26-v2-full.jpg", "src": "img/au/p26-v2.jpg", "w": 1800, "h": 896}], [{"cap": "Site analysis: hydrological network", "full": "img/au/p29-v2-full.jpg", "src": "img/au/p29-v2.jpg", "w": 1800, "h": 896}], [{"cap": "Site analysis: existing orchards and habitats", "full": "img/au/p30-v2-full.jpg", "src": "img/au/p30-v2.jpg", "w": 1800, "h": 896}], [{"cap": "Site analysis: six typical isometrics of existing farmland", "full": "img/au/iso-typology-full.jpg", "src": "img/au/iso-typology.jpg", "w": 1800, "h": 1007}], [{"cap": "Spatial zoning strategy", "full": "img/au/p42-full.jpg", "src": "img/au/p42.jpg", "w": 1800, "h": 896}], [{"cap": "High-density development zone, 15%: build higher, preserve wider", "full": "img/au/p43-v2-full.jpg", "src": "img/au/p43-v2.jpg", "w": 1800, "h": 896}, {"cap": "Specialized agriculture zone, 42%: preserve farmland to maximize output", "full": "img/au/p44-v2-full.jpg", "src": "img/au/p44-v2.jpg", "w": 1800, "h": 896}, {"cap": "Interspersed residential zone, 20%: housing in harmony with farming", "full": "img/au/p45-v2-full.jpg", "src": "img/au/p45-v2.jpg", "w": 1800, "h": 896}], [{"cap": "Industrial core, 13%: existing heavy industry", "full": "img/au/p46-v2-full.jpg", "src": "img/au/p46-v2.jpg", "w": 1800, "h": 896}, {"cap": "Industrial core, 13%: agro-processing orientation", "full": "img/au/p47-v2-full.jpg", "src": "img/au/p47-v2.jpg", "w": 1800, "h": 896}], [{"cap": "Spatial organisation: from encroachment to integration", "full": "img/au/org-integration-full.jpg", "src": "img/au/org-integration.jpg", "w": 1800, "h": 835}], [{"cap": "Restructuring public blocks woven into farmland", "full": "img/au/org-restructure-full.jpg", "src": "img/au/org-restructure.jpg", "w": 1800, "h": 851}], [{"cap": "Power-line corridor as productive landscape", "full": "img/au/org-powerline-full.jpg", "src": "img/au/org-powerline.jpg", "w": 1800, "h": 851}], [{"cap": "General structure: the future of peri-urban living", "full": "img/au/p48-v2-full.jpg", "src": "img/au/p48-v2.jpg", "w": 1800, "h": 896}]], "paper": "#ffffff", "video": "m2RvhlvDXE0", "videoCap": "Research video"}
  ]};
-let D=JSON.parse(JSON.stringify(DEF));
+const VI={
+"Pham Nguyen Thai An":"Phạm Nguyễn Thái An",
+"Architecture & Urban Planning":"Kiến trúc & Quy hoạch đô thị",
+"Selected works":"Tuyển tập dự án",
+"I study Architecture and Urban Planning as a double major, and I like working across both scales: from the detail of a single room to the structure of a whole neighbourhood.":"Mình học song ngành Kiến trúc và Quy hoạch đô thị, và thích làm việc ở cả hai quy mô: từ chi tiết của một căn phòng đến cấu trúc của cả một khu dân cư.",
+"My process begins with observing how people live in and move through a place, then shapes buildings, streets and landscape into one continuous experience. I am drawn to local identity, public space and sustainable urban growth, and I believe careful architecture and thoughtful planning together can make cities more liveable, more inclusive and more connected to their own stories.":"Quá trình thiết kế của mình bắt đầu từ việc quan sát cách con người sống và di chuyển trong một nơi chốn, rồi kết nối công trình, đường phố và cảnh quan thành một trải nghiệm liền mạch. Mình quan tâm đến bản sắc địa phương, không gian công cộng và sự phát triển đô thị bền vững, và tin rằng kiến trúc chỉn chu cùng quy hoạch thấu đáo có thể giúp thành phố đáng sống hơn, bao dung hơn và gắn bó hơn với câu chuyện của chính nó.",
+"Let’s talk.":"Cùng trò chuyện nhé.",
+"2024–present":"2024–nay",
+"2023–present":"2023–nay",
+"University of Architecture Ho Chi Minh City":"Trường Đại học Kiến trúc TP. Hồ Chí Minh",
+"Major Architecture":"Ngành Kiến trúc",
+"Major Urban planning":"Ngành Quy hoạch đô thị",
+"University of Social Sciences and Humanities":"Trường Đại học Khoa học Xã hội và Nhân văn",
+"Major: Russian Linguistics and Literature":"Ngành Ngôn ngữ và Văn học Nga",
+"Thang Long High School for the Gifted":"Trường THPT Chuyên Thăng Long",
+"Major: Biology":"Chuyên Sinh học",
+"Landscape Design Ideas Competition: National Flag Tower Park, Nam Du Island (support role, the team's entry won First Prize)":"Cuộc thi Ý tưởng thiết kế cảnh quan Công viên Cột cờ Tổ quốc, đảo Nam Du (vai trò hỗ trợ, bài dự thi của nhóm đạt Giải Nhất)",
+"Model making":"Làm mô hình",
+"Visuals":"Diễn họa",
+"Video editing":"Dựng video",
+"Architecture graduation project support":"Hỗ trợ đồ án tốt nghiệp Kiến trúc",
+"3D modelling":"Dựng hình 3D",
+"Fineliner sketching":"Vẽ phác thảo bằng bút kim",
+"TOTO Competition 2025":"Cuộc thi TOTO 2025",
+"Conceptualization":"Phát triển ý tưởng",
+"Visual leader":"Phụ trách diễn họa",
+"Structural leader":"Phụ trách kết cấu",
+"Student scientific research UAH":"Nghiên cứu khoa học sinh viên UAH",
+"Key research":"Nghiên cứu chính",
+"Urban planning graduation project support":"Hỗ trợ đồ án tốt nghiệp Quy hoạch đô thị",
+"Layout":"Dàn trang",
+"Student scientific research UAH, Agricultural Urbanism for Binh My":"Nghiên cứu khoa học sinh viên UAH, Đô thị nông nghiệp cho Bình Mỹ",
+"Third Prize, university level":"Giải Ba cấp trường",
+"TOTO Competition 2025, Re-arrangement":"Cuộc thi TOTO 2025, Re-arrangement",
+"Participant":"Tham gia",
+"Good":"Khá",
+"Basic":"Cơ bản",
+"Excellent":"Thành thạo",
+"Teamwork":"Làm việc nhóm",
+"Presentation":"Thuyết trình",
+"Sketching, hand drawing":"Phác thảo, vẽ tay",
+"Vietnamese":"Tiếng Việt",
+"English":"Tiếng Anh",
+"Reading":"Đọc sách",
+"Travelling":"Du lịch",
+"Photography":"Nhiếp ảnh",
+"Drawing":"Vẽ",
+"Sport (Swimming, Skate, Gym…)":"Thể thao (bơi, trượt ván, gym…)",
+"Board games":"Board game",
+"Coding":"Lập trình",
+"Urban Park":"Công viên đô thị",
+"Urban park":"Công viên đô thị",
+"University project, Urban Planning major":"Đồ án môn học, ngành Quy hoạch đô thị",
+"Long Son, Vung Tau":"Long Sơn, Vũng Tàu",
+"Status":"Loại",
+"Course":"Môn học",
+"Urban Planning Studio 2, phase 2":"Đồ án Quy hoạch 2, giai đoạn 2",
+"Year":"Năm",
+"Typology":"Loại hình",
+"Location":"Địa điểm",
+"Site area":"Diện tích khu đất",
+"An urban park of 19.1 ha in Long Son, Vung Tau, set around a central lake between Long Son Road and the access road to the Long Son petrochemical complex. The plan arranges four zones around the water: quiet relaxation (7.6 ha, 39.8%), culture and performance (5.2 ha, 27.2%), sports (3.9 ha, 20.4%) and children’s play (2.4 ha, 12.6%). A continuous route loops around the lake and ties together the main plaza, lakeside viewpoints, cultural and exhibition buildings, sports fields and gardens, with planting layered from groundcover and flowering shrubs to tall shade trees.":"Công viên đô thị rộng 19,1 ha tại Long Sơn, Vũng Tàu, bố cục quanh một hồ nước trung tâm, nằm giữa đường Long Sơn và đường vào Tổ hợp hóa dầu Long Sơn. Phương án chia công viên thành bốn khu quanh mặt nước: khu nghỉ ngơi yên tĩnh (7,6 ha, 39,8%), khu văn hóa và biểu diễn (5,2 ha, 27,2%), khu thể thao (3,9 ha, 20,4%) và khu vui chơi trẻ em (2,4 ha, 12,6%). Một tuyến dạo liên tục vòng quanh hồ nối quảng trường chính, các điểm ngắm cảnh ven hồ, công trình văn hóa và triển lãm, sân thể thao và các khu vườn, với cây xanh được tổ chức nhiều tầng từ thảm cỏ, cây bụi trổ hoa đến cây bóng mát cao.",
+"Site analysis sheet":"Bản vẽ phân tích hiện trạng",
+"Structure option, 1:5000":"Phương án cơ cấu, 1:5000",
+"Viewpoints and sight lines, 1:10000":"Điểm nhìn và tầm nhìn, 1:10000",
+"Active and quiet zones, 1:10000":"Khu động và khu tĩnh, 1:10000",
+"Landscape distribution concept, 1:10000":"Ý tưởng phân bố cảnh quan, 1:10000",
+"Theoretical zoning structure, 1:10000":"Cơ cấu phân khu lý thuyết, 1:10000",
+"Land use balance":"Bảng cân bằng sử dụng đất",
+"Landscape and spatial organisation plan, 1:2000":"Mặt bằng tổ chức không gian cảnh quan, 1:2000",
+"Key to the master plan":"Chú thích mặt bằng tổng thể",
+"Building schedule":"Bảng thống kê công trình",
+"Materials schedule":"Bảng thống kê vật liệu",
+"Planting schedule: flowers, aquatic plants and grasses":"Bảng thống kê cây: hoa, cây thủy sinh và cỏ",
+"Planting schedule: shrubs and trees":"Bảng thống kê cây: cây bụi và cây gỗ",
+"Hand-rendered presentation board: watercolour master plan 1:1000 and culture zone 1:500":"Bản vẽ tay: mặt bằng tổng thể màu nước 1:1000 và khu văn hóa 1:500",
+"Hand-rendered detail: viewing hill and lakeside garden":"Chi tiết vẽ tay: đồi ngắm cảnh và vườn ven hồ",
+"Hand-rendered detail: main plaza on the lake":"Chi tiết vẽ tay: quảng trường chính trên hồ",
+"Model: cultural centre on the lake":"Mô hình: trung tâm văn hóa trên hồ",
+"Model: viewing hill and lake":"Mô hình: đồi ngắm cảnh và hồ",
+"Gia Dinh Library":"Thư viện Gia Định",
+"Public library":"Thư viện công cộng",
+"University project, Architecture major":"Đồ án môn học, ngành Kiến trúc",
+"Gia Dinh ward, HCMC":"Phường Gia Định, TP.HCM",
+"Architecture Studio: Public Buildings 3":"Đồ án Kiến trúc: Công trình công cộng 3",
+"Ward library":"Thư viện phường",
+"Gia Dinh ward, Ho Chi Minh City":"Phường Gia Định, TP. Hồ Chí Minh",
+"Floors":"Số tầng",
+"Semi-basement, ground, mezzanine and 2 upper floors":"Bán hầm, tầng trệt, tầng lửng và 2 tầng lầu",
+"Footprint":"Kích thước mặt bằng",
+"Height":"Chiều cao",
+"A neighbourhood library for Gia Dinh ward, set back among mature trees on a corner plot with a main and a side entrance. Two folded roof planes slide past each other over a glazed core, and the upper reading floors cantilever out on slender columns, wrapped in timber louvres. The ground floor opens to the street with outdoor reading and an outdoor café around a central lobby, a large reading hall, group reading rooms and a children’s reading area, with book processing rooms at the back. Administration sits on a mezzanine, open stacks and group study rooms fill the second and third floors around a double-height void, and the semi-basement holds motorbike parking and book storage. The roofs double as terraces, so the library reads as a shaded public room for the ward.":"Thư viện khu vực cho phường Gia Định, lùi vào giữa những tán cây lâu năm trên một lô góc, có lối vào chính và lối vào phụ. Hai mặt mái gấp trượt qua nhau phía trên lõi kính, các tầng đọc phía trên vươn công-xôn trên những hàng cột mảnh, bao quanh bằng lam gỗ. Tầng trệt mở ra phía đường với khu đọc ngoài trời và quán cà phê ngoài trời quanh sảnh trung tâm, phòng đọc lớn, các phòng đọc nhóm và khu đọc thiếu nhi, khối xử lý sách nằm phía sau. Khối hành chính đặt ở tầng lửng, kho sách mở và phòng học nhóm bố trí ở tầng hai và tầng ba quanh một khoảng thông tầng, còn tầng bán hầm dành cho bãi xe máy và kho sách. Các mái đồng thời là sân thượng, để thư viện trở thành một không gian công cộng rợp bóng cho cả phường.",
+"Master plan, 1:400":"Mặt bằng tổng thể, 1:400",
+"Exploded floor diagram":"Sơ đồ tách tầng",
+"Ground floor and site plan, 1:100":"Mặt bằng tầng trệt và tổng mặt bằng, 1:100",
+"Semi-basement plan, 1:200":"Mặt bằng tầng bán hầm, 1:200",
+"Mezzanine plan, 1:200":"Mặt bằng tầng lửng, 1:200",
+"Second floor plan, 1:200":"Mặt bằng tầng 2, 1:200",
+"Third floor plan, 1:200":"Mặt bằng tầng 3, 1:200",
+"Main elevation, 1:100":"Mặt đứng chính, 1:100",
+"Side elevation, 1:200":"Mặt đứng bên, 1:200",
+"Cross section, 1:200":"Mặt cắt ngang, 1:200",
+"Longitudinal section, 1:200":"Mặt cắt dọc, 1:200",
+"International kindergarten":"Trường mầm non quốc tế",
+"Ho Chi Minh City":"TP. Hồ Chí Minh",
+"Architecture Studio 3: Public Buildings 2":"Đồ án Kiến trúc 3: Công trình công cộng 2",
+"Building length":"Chiều dài công trình",
+"Little Orbit is an international kindergarten for three groups of children: infants of 6 to 12 months who need safe space to crawl and explore, toddlers of 1 to 3 years who are learning to walk, copy and eat on their own, and children of 3 to 6 who need room outdoors to grow stronger and stay curious. The design story borrows from small planets circling a tree: four blocks (administration, learning, support and classrooms) orbit a shared courtyard at the heart of the site. Rounded floor slabs stack and slide past each other, cut with large circular openings and wrapped in timber louvres, while roof gardens, an elevated play loop and planted courtyards keep the children close to trees and daylight.":"Little Orbit là trường mầm non quốc tế cho ba nhóm trẻ: trẻ 6 đến 12 tháng cần không gian an toàn để bò và khám phá, trẻ 1 đến 3 tuổi đang tập đi, bắt chước và tự ăn, và trẻ 3 đến 6 tuổi cần không gian ngoài trời để lớn khỏe và giữ sự tò mò. Câu chuyện thiết kế mượn hình ảnh những hành tinh nhỏ xoay quanh một cái cây: bốn khối (hành chính, học tập, phục vụ và lớp học) bao quanh một sân trong chung ở trung tâm khu đất. Các sàn bo tròn chồng lên và trượt qua nhau, khoét những ô mở tròn lớn và bao bằng lam gỗ, cùng với vườn mái, vòng chơi trên cao và các sân trong trồng cây giúp trẻ luôn gần gũi với cây xanh và ánh sáng tự nhiên.",
+"Aerial perspective":"Phối cảnh trên cao",
+"Users, design story and massing":"Đối tượng sử dụng, câu chuyện thiết kế và khối",
+"Massing sketch":"Phác thảo khối",
+"Ground floor site plan, 1:200":"Tổng mặt bằng tầng trệt, 1:200",
+"Nursery group unit, 1:100":"Đơn vị nhóm trẻ, 1:100",
+"Kindergarten class unit, 1:100":"Đơn vị lớp mẫu giáo, 1:100",
+"Second floor plan, 1:400":"Mặt bằng tầng 2, 1:400",
+"Third floor plan, 1:400":"Mặt bằng tầng 3, 1:400",
+"Main elevation":"Mặt đứng chính",
+"Sketch: elevated play loop":"Phác thảo: vòng chơi trên cao",
+"Sketch: atrium":"Phác thảo: giếng trời",
+"Sketch: classroom":"Phác thảo: lớp học",
+"Sketch: garden courtyard":"Phác thảo: sân vườn",
+"Children's activities":"Hoạt động của trẻ",
+"Beam grid":"Lưới dầm",
+"Louvre detail":"Chi tiết lam",
+"Competition":"Cuộc thi",
+"TOTO Design Competition 2025":"Cuộc thi Thiết kế TOTO 2025",
+"Rach Sang canal, District 8, HCMC":"Rạch Sáng, Quận 8, TP.HCM",
+"Design competition":"Cuộc thi thiết kế",
+"Theme":"Chủ đề",
+"Commons Space: Transitions of Living Forms":"Không gian chung: Chuyển tiếp của những hình thái sống",
+"Floating public space":"Không gian công cộng nổi",
+"Rach Sang canal, District 8, Ho Chi Minh City":"Rạch Sáng, Quận 8, TP. Hồ Chí Minh",
+"Flooding along Ho Chi Minh City’s canals has become a pressing problem: heavy rain and high tides leave canal-side neighbourhoods underwater, damage homes and wear down the quality of daily life. These communities live with a double insecurity: a lack of “land”, as shared space is scarce, encroached and unstable, and a lack of safety from “water”, as life is shaped by every seasonal high tide. Our answer is a “substrate”: floating platforms on the canal made of modules that can be assembled, moved and recombined. The module is not the shared thing itself; it is the base on which mutually beneficial activities take root: a meeting place in the afternoon, a space for neighbourhood events, a playground, a garden, a refuge when the water rises.":"Ngập lụt dọc các kênh rạch TP. Hồ Chí Minh đã trở thành vấn đề cấp bách: mưa lớn và triều cường khiến các khu dân cư ven kênh chìm trong nước, làm hư hại nhà cửa và bào mòn chất lượng sống hằng ngày. Cộng đồng nơi đây sống với nỗi bất an kép: thiếu “đất”, khi không gian chung vừa hiếm, vừa bị lấn chiếm và bấp bênh, và thiếu an toàn trước “nước”, khi cuộc sống bị chi phối bởi mỗi mùa triều cường. Câu trả lời của nhóm là một “giá thể”: những sàn nổi trên kênh làm từ các module có thể lắp ghép, di chuyển và tổ hợp lại. Module không phải là bản thân không gian chung; nó là nền tảng để các hoạt động cùng có lợi bén rễ: nơi gặp gỡ buổi chiều, chỗ tổ chức sự kiện khu phố, sân chơi, khu vườn, nơi trú ẩn khi nước lên.",
+"Design story: flooding and living conditions along the Rach Sang canal":"Câu chuyện thiết kế: ngập lụt và đời sống dọc Rạch Sáng",
+"Flood analysis, design goals and concept":"Phân tích ngập, mục tiêu thiết kế và ý tưởng",
+"Substrate: modules and sectional perspective":"Giá thể: module và phối cảnh mặt cắt",
+"Users and module structure":"Đối tượng sử dụng và cấu tạo module",
+"Dry season":"Mùa khô",
+"Rainy season":"Mùa mưa",
+"Full competition board":"Bản vẽ dự thi đầy đủ",
+"Agricultural Urbanism for Binh My":"Đô thị nông nghiệp cho Bình Mỹ",
+"Scientific research":"Nghiên cứu khoa học",
+"Student scientific research, Third Prize at university level, UAH":"Nghiên cứu khoa học sinh viên, Giải Ba cấp trường, UAH",
+"Binh My commune, HCMC":"Xã Bình Mỹ, TP.HCM",
+"Student scientific research":"Nghiên cứu khoa học sinh viên",
+"Result":"Kết quả",
+"Faculty":"Khoa",
+"Faculty of Planning, University of Architecture HCMC":"Khoa Quy hoạch, Trường Đại học Kiến trúc TP.HCM",
+"Advisors":"Giảng viên hướng dẫn",
+"Dr. Arch. Pham Ngoc Tuan, Arch. Ngo Thanh Tam":"TS. KTS. Phạm Ngọc Tuấn, KTS. Ngô Thanh Tâm",
+"Team":"Nhóm",
+"Cao Dang Khoi, Nguyen Nguyen Phuong, Pham Nguyen Thai An, Phan Thi Ngoc Han, Tran Ha My":"Cao Đăng Khôi, Nguyễn Nguyên Phương, Phạm Nguyễn Thái An, Phan Thị Ngọc Hân, Trần Hà My",
+"Spatial development planning":"Quy hoạch phát triển không gian",
+"Binh My commune, Ho Chi Minh City":"Xã Bình Mỹ, TP. Hồ Chí Minh",
+"Study area":"Phạm vi nghiên cứu",
+"Horizon":"Mốc thời gian",
+"Analysis 2010–2025, proposal to 2040, vision 2060":"Phân tích 2010–2025, đề xuất đến 2040, tầm nhìn 2060",
+"This research applies the agricultural urbanism (AU) model to spatial development planning for Binh My, a peri-urban commune in the northwest of Ho Chi Minh City along 21.72 km of the Saigon River. It responds to three pressures on the urban fringe: the loss of farmland, a fading local identity and precarious farming livelihoods. Drawing on nine AU theories and four international case studies (Songzhuang in Beijing, Lim Chu Kang in Singapore, Serenbe in Georgia and Southlands in Tsawwassen), the team built a localized framework for Vietnam: three layers, five zones and seven components, measured by three hard and six soft standards and reconciled with Vietnamese law (Land Law 2024 and Resolution 111/2025). Site analysis of the commune’s canals, orchards, cultural heritage and resident surveys then fed a zoning proposal with four functional zones: specialized agriculture (42%), interspersed residential (20%), transit-oriented high-density hubs (15%) and an industrial core (13%). The proposal moves the commune from encroachment to integration, building higher to preserve wider, giving a structure for the future of peri-urban living. The research won Third Prize at university level.":"Nghiên cứu áp dụng mô hình đô thị nông nghiệp (Agricultural Urbanism, AU) vào quy hoạch phát triển không gian xã Bình Mỹ, một xã ven đô ở phía tây bắc TP. Hồ Chí Minh, trải dài 21,72 km dọc sông Sài Gòn. Đề tài giải quyết ba áp lực ở vùng ven đô: mất đất nông nghiệp, bản sắc địa phương phai nhạt và sinh kế nông nghiệp bấp bênh. Dựa trên chín lý thuyết AU và bốn bài học quốc tế (Songzhuang ở Bắc Kinh, Lim Chu Kang ở Singapore, Serenbe ở Georgia và Southlands ở Tsawwassen), nhóm xây dựng một khung lý thuyết bản địa hóa cho Việt Nam: ba lớp, năm khu và bảy thành phần, đo lường bằng ba tiêu chuẩn cứng và sáu tiêu chuẩn mềm, đối chiếu với pháp luật Việt Nam (Luật Đất đai 2024 và Nghị quyết 111/2025). Phân tích hiện trạng kênh rạch, vườn cây, di sản văn hóa của xã cùng khảo sát người dân là cơ sở cho đề xuất phân vùng gồm bốn khu chức năng: nông nghiệp chuyên canh (42%), dân cư xen cài (20%), các cụm mật độ cao gắn với giao thông công cộng (15%) và lõi công nghiệp (13%). Đề xuất đưa xã từ lấn chiếm sang hòa nhập, xây cao hơn để giữ được nhiều đất hơn, tạo nên một cấu trúc cho tương lai của đời sống ven đô. Đề tài đạt Giải Ba cấp trường.",
+"AU model: 3-layer structure":"Mô hình AU: cấu trúc 3 lớp",
+"AU Vietnam, Binh My criteria framework":"AU Việt Nam, khung tiêu chí cho Bình Mỹ",
+"Relationship between functional spatial components":"Mối quan hệ giữa các thành phần không gian chức năng",
+"AU modules: 3 layers, 5 functions, 7 components":"Module AU: 3 lớp, 5 chức năng, 7 thành phần",
+"Proposed standards: 3 hard, 6 soft, land share by zone":"Tiêu chuẩn đề xuất: 3 cứng, 6 mềm, tỷ lệ đất theo khu",
+"Site analysis: location and regional connectivity":"Phân tích hiện trạng: vị trí và liên kết vùng",
+"Site analysis: hydrological network":"Phân tích hiện trạng: mạng lưới thủy văn",
+"Site analysis: existing orchards and habitats":"Phân tích hiện trạng: vườn cây và sinh cảnh hiện hữu",
+"Site analysis: six typical isometrics of existing farmland":"Phân tích hiện trạng: sáu phối cảnh trục đo điển hình của đất nông nghiệp",
+"Spatial zoning strategy":"Chiến lược phân vùng không gian",
+"High-density development zone, 15%: build higher, preserve wider":"Khu phát triển mật độ cao, 15%: xây cao hơn, giữ đất rộng hơn",
+"Specialized agriculture zone, 42%: preserve farmland to maximize output":"Khu nông nghiệp chuyên canh, 42%: giữ đất nông nghiệp để tối đa sản lượng",
+"Interspersed residential zone, 20%: housing in harmony with farming":"Khu dân cư xen cài, 20%: nhà ở hài hòa với canh tác",
+"Industrial core, 13%: existing heavy industry":"Lõi công nghiệp, 13%: công nghiệp nặng hiện hữu",
+"Industrial core, 13%: agro-processing orientation":"Lõi công nghiệp, 13%: định hướng chế biến nông sản",
+"Spatial organisation: from encroachment to integration":"Tổ chức không gian: từ lấn chiếm đến hòa nhập",
+"Restructuring public blocks woven into farmland":"Tái cấu trúc các khối công cộng đan xen trong đất nông nghiệp",
+"Power-line corridor as productive landscape":"Hành lang lưới điện thành cảnh quan sản xuất",
+"General structure: the future of peri-urban living":"Cấu trúc chung: tương lai của đời sống ven đô",
+"Research video":"Video nghiên cứu"
+};
+const T={
+en:{profile:'Profile',projects:'Projects',contact:'Contact',scroll:'Scroll',index:'Index',close:'Close ✕',prev:'← Prev',nextB:'Next →',fullres:'Full resolution ↗',viewProjects:'View projects →',nProj:'projects',nSw:'software',nLang:'languages',about:'About',education:'Education',experience:'Experience',recognition:'Recognition',skills:'Skills',software:'Software',studio:'Studio skills',languages:'Languages',interests:'Interests',selected:'Selected projects',all:n=>`All ${n} projects →`,email:'Email',phone:'Phone',viewProject:'View project →',soon:'Coming soon',no:'No.',project:'Project',typology:'Typology',location:'Location',year:'Year',yt:'Watch on YouTube',back:'← All projects',imgSoon:'Images coming soon',next:'Next project →',portrait:'Portrait of',title:'Architecture'},
+vi:{profile:'Hồ sơ',projects:'Dự án',contact:'Liên hệ',scroll:'Cuộn',index:'Danh mục',close:'Đóng ✕',prev:'← Trước',nextB:'Sau →',fullres:'Xem ảnh gốc ↗',viewProjects:'Xem các dự án →',nProj:'dự án',nSw:'phần mềm',nLang:'ngôn ngữ',about:'Giới thiệu',education:'Học vấn',experience:'Kinh nghiệm',recognition:'Giải thưởng',skills:'Kỹ năng',software:'Phần mềm',studio:'Kỹ năng chuyên môn',languages:'Ngoại ngữ',interests:'Sở thích',selected:'Dự án tiêu biểu',all:n=>`Xem cả ${n} dự án →`,email:'Email',phone:'Điện thoại',viewProject:'Xem dự án →',soon:'Sắp cập nhật',no:'STT',project:'Dự án',typology:'Loại hình',location:'Địa điểm',year:'Năm',yt:'Xem trên YouTube',back:'← Tất cả dự án',imgSoon:'Hình ảnh sắp cập nhật',next:'Dự án tiếp theo →',portrait:'Chân dung',title:'Kiến trúc'}};
+let L=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='vi'||q==='en')return q;return localStorage.getItem('lang')==='vi'?'vi':'en'}catch(_){return 'en'}})();
+const t=(k,...a)=>{const v=(T[L]&&T[L][k])??T.en[k];return typeof v==='function'?v(...a):v};
+const tr=o=>typeof o==='string'?(VI[o]??o):Array.isArray(o)?o.map(tr):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,k==='id'?v:tr(v)])):o;
+let BASE=JSON.parse(JSON.stringify(DEF)),D=BASE,editing=false;
+function applyLang(){D=(L==='vi'&&!editing)?tr(BASE):BASE}
+function langUI(){const de=document.documentElement;de.lang=L;document.title=`${(L==='vi'?VI[BASE.profile.name]:0)||BASE.profile.name} — ${t('title')}`;
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+  document.querySelectorAll('#lng [data-l]').forEach(n=>n.classList.toggle('on',n.dataset.l===L));
+  const b=document.getElementById('lng');if(b){b.hidden=editing;b.title=L==='vi'?'Switch to English':'Chuyển sang tiếng Việt'}}
+function setLang(l){if(editing||l===L)return;L=l;try{localStorage.setItem('lang',l)}catch(_){}applyLang();renderAll()}
+applyLang();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -289,7 +483,7 @@ const add=(path,label)=>`<button class="addb ed" data-add="${path}">+ ${label}</
 const telOf=s=>String(s).replace(/[^\d+]/g,'');
 const blob=id=>'/_blob/'+encodeURIComponent(id);
 const coverSrc=p=>p.cover?blob(p.cover):(p.coverUrl||(p.img?`img/cover/${p.img}.webp`:''));
-const coverImg=(p,cls='',lazy=true)=>{const s=coverSrc(p);if(s&&p.coverFit==='cut')return `<div class="fit cut"><img class="fg" ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}"></div>`;if(s&&p.coverFit==='contain')return `<div class="fit"><img class="bg" ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="" aria-hidden="true"><img class="fg" ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}"></div>`;return s?`<img ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}"${p.coverPos?` style="object-position:${esc(p.coverPos)}"`:''}>`:`<div class="noimg">${esc(p.t)}<br><small>Coming soon</small></div>`};
+const coverImg=(p,cls='',lazy=true)=>{const s=coverSrc(p);if(s&&p.coverFit==='cut')return `<div class="fit cut"><img class="fg" ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}"></div>`;if(s&&p.coverFit==='contain')return `<div class="fit"><img class="bg" ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="" aria-hidden="true"><img class="fg" ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}"></div>`;return s?`<img ${lazy?'loading="lazy" ':''}src="${esc(s)}" alt="${esc(p.t)}"${p.coverPos?` style="object-position:${esc(p.coverPos)}"`:''}>`:`<div class="noimg">${esc(p.t)}<br><small>${t('soon')}</small></div>`};
 const layRows=p=>{const r=[];(p.layout||[]).forEach(x=>Array.isArray(x)?r.push(x):(x.group||[]).forEach(y=>r.push(y)));return r};
 const layItems=p=>{const r=[];layRows(p).forEach(row=>row.forEach(it=>(it.col||[it]).forEach(o=>r.push(o))));return r};
 const boardsOf=p=>{const r=[];layItems(p).forEach(o=>r.push({src:o.src,full:o.full,w:o.w,h:o.h,cap:o.cap}));for(let n=p.from;n<=p.to;n++)r.push({src:`img/pages/p${pad(n)}.webp`});(p.pics||[]).forEach(o=>r.push({src:o.src,full:o.full,w:o.w,h:o.h}));(p.boards||[]).forEach((id,j)=>r.push({src:blob(id),j}));return r};
@@ -300,32 +494,32 @@ function renderCV(){
   const li=(arr,key,body)=>arr.map((e,i)=>`<div class="li">${E('time',`${key}.${i}.0`,e[0])}<div>${E('h3',`${key}.${i}.1`,e[1])}${body(e,i)}</div>${del(`${key}.${i}`)}</div>`).join('');
   const ptr=p.portrait?blob(p.portrait):'img/portrait.jpg';
   $('#v-cv').innerHTML=`<div class="intro">
-    <div class="pimg"><img src="${esc(ptr)}" alt="Portrait of ${esc(p.name)}"><button class="upl ed" data-up="profile.portrait">Đổi ảnh chân dung</button></div>
+    <div class="pimg"><img src="${esc(ptr)}" alt="${t('portrait')} ${esc(p.name)}"><button class="upl ed" data-up="profile.portrait">Đổi ảnh chân dung</button></div>
     <div class="itxt pad">
       <div class="kick"><span>Portfolio</span><span>·</span>${E('span','profile.tag',p.tag)}</div>
       ${E('h1','profile.name',p.name,'big')}
       <div class="roleline">${E('span','profile.role',p.role)}</div>
       ${E('p','profile.bio1',p.bio1,'state')}
-      <div class="ibot"><a class="more" href="#works">View projects →</a>
-        <div class="facts2"><span><b>${pad(P.length)}</b>projects</span><span><b>${esc(D.sw.length)}</b>software</span><span><b>${esc(D.lang.length)}</b>languages</span></div></div>
+      <div class="ibot"><a class="more" href="#works">${t('viewProjects')}</a>
+        <div class="facts2"><span><b>${pad(P.length)}</b>${t('nProj')}</span><span><b>${esc(D.sw.length)}</b>${t('nSw')}</span><span><b>${esc(D.lang.length)}</b>${t('nLang')}</span></div></div>
     </div>
   </div>
   <div class="pad">
-   <div class="row" style="border-top:0"><div class="lab">About</div><div>${E('p','profile.bio2',p.bio2,'state mute')}</div></div>
-   <div class="row"><div class="lab">Education</div><div class="list">${li(D.edu,'edu',(e,i)=>E('p',`edu.${i}.2`,e[2]))}${add('edu','Thêm học vấn')}</div></div>
-   <div class="row"><div class="lab">Experience</div><div class="list">${li(D.exp,'exp',(e,i)=>`<ul>${e[2].map((x,j)=>{const m=(Array.isArray(e[3])?e[3]:[]).filter(o=>(o.b??0)===j);return m.length?`<li class="xh" tabindex="0">${E('span',`exp.${i}.2.${j}`,x)}<div class="xpop"><div class="xpics">${m.map(o=>o.yt?`<a class="xv" href="https://www.youtube.com/watch?v=${esc(o.yt)}" target="_blank" rel="noopener" aria-label="Watch the video on YouTube"><img loading="lazy" src="${esc(o.src)}" alt="${esc(e[1])}, video"><span class="vplay"></span></a>`:`<a href="${esc(o.full||o.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(o.src)}" alt="${esc(e[1])}, model photo"></a>`).join('')}</div></div></li>`:E('li',`exp.${i}.2.${j}`,x)}).join('')}</ul>${add(`exp.${i}.2`,'Thêm ý')}`)}${add('exp','Thêm kinh nghiệm')}</div></div>
-   <div class="row"><div class="lab">Recognition</div><div class="list">${D.ach.map((e,i)=>`<div class="li">${E('time',`ach.${i}.0`,e[0])}${E('h3',`ach.${i}.1`,e[1])}<span class="r">${E('span',`ach.${i}.2`,e[2])}${del(`ach.${i}`)}</span></div>`).join('')}${add('ach','Thêm giải thưởng')}</div></div>
-   <div class="row"><div class="lab">Skills</div><div class="cols">
-     <div><h3>Software</h3><ul>${D.sw.map((s,i)=>`<li>${E('b',`sw.${i}.0`,s[0])} <span>${E('span',`sw.${i}.1`,s[1])}${del(`sw.${i}`)}</span></li>`).join('')}</ul>${add('sw','Thêm phần mềm')}</div>
-     <div><h3>Studio skills</h3><ul>${D.studio.map((s,i)=>`<li>${E('span',`studio.${i}`,s,'x')}${del(`studio.${i}`)}</li>`).join('')}</ul>${add('studio','Thêm kỹ năng')}</div>
-     <div><h3>Languages</h3><ul>${D.lang.map((s,i)=>`<li>${E('b',`lang.${i}.0`,s[0])} <span>${stars(s[1])}${E('span',`lang.${i}.1`,s[1],/^\s*\d+(\.\d+)?\s*$/.test(s[1])&&+s[1]<=5?'lvl':'')}${del(`lang.${i}`)}</span></li>`).join('')}</ul>${add('lang','Thêm ngôn ngữ')}
-       <h3 style="margin-top:24px">Interests</h3><ul>${D.interests.map((s,i)=>`<li>${E('span',`interests.${i}`,s,'x')}${del(`interests.${i}`)}</li>`).join('')}</ul>${add('interests','Thêm sở thích')}</div>
+   <div class="row" style="border-top:0"><div class="lab">${t('about')}</div><div>${E('p','profile.bio2',p.bio2,'state mute')}</div></div>
+   <div class="row"><div class="lab">${t('education')}</div><div class="list">${li(D.edu,'edu',(e,i)=>E('p',`edu.${i}.2`,e[2]))}${add('edu','Thêm học vấn')}</div></div>
+   <div class="row"><div class="lab">${t('experience')}</div><div class="list">${li(D.exp,'exp',(e,i)=>`<ul>${e[2].map((x,j)=>{const m=(Array.isArray(e[3])?e[3]:[]).filter(o=>(o.b??0)===j);return m.length?`<li class="xh" tabindex="0">${E('span',`exp.${i}.2.${j}`,x)}<div class="xpop"><div class="xpics">${m.map(o=>o.yt?`<a class="xv" href="https://www.youtube.com/watch?v=${esc(o.yt)}" target="_blank" rel="noopener" aria-label="Watch the video on YouTube"><img loading="lazy" src="${esc(o.src)}" alt="${esc(e[1])}, video"><span class="vplay"></span></a>`:`<a href="${esc(o.full||o.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(o.src)}" alt="${esc(e[1])}, model photo"></a>`).join('')}</div></div></li>`:E('li',`exp.${i}.2.${j}`,x)}).join('')}</ul>${add(`exp.${i}.2`,'Thêm ý')}`)}${add('exp','Thêm kinh nghiệm')}</div></div>
+   <div class="row"><div class="lab">${t('recognition')}</div><div class="list">${D.ach.map((e,i)=>`<div class="li">${E('time',`ach.${i}.0`,e[0])}${E('h3',`ach.${i}.1`,e[1])}<span class="r">${E('span',`ach.${i}.2`,e[2])}${del(`ach.${i}`)}</span></div>`).join('')}${add('ach','Thêm giải thưởng')}</div></div>
+   <div class="row"><div class="lab">${t('skills')}</div><div class="cols">
+     <div><h3>${t('software')}</h3><ul>${D.sw.map((s,i)=>`<li>${E('b',`sw.${i}.0`,s[0])} <span>${E('span',`sw.${i}.1`,s[1])}${del(`sw.${i}`)}</span></li>`).join('')}</ul>${add('sw','Thêm phần mềm')}</div>
+     <div><h3>${t('studio')}</h3><ul>${D.studio.map((s,i)=>`<li>${E('span',`studio.${i}`,s,'x')}${del(`studio.${i}`)}</li>`).join('')}</ul>${add('studio','Thêm kỹ năng')}</div>
+     <div><h3>${t('languages')}</h3><ul>${D.lang.map((s,i)=>`<li>${E('b',`lang.${i}.0`,s[0])} <span>${stars(s[1])}${E('span',`lang.${i}.1`,s[1],/^\s*\d+(\.\d+)?\s*$/.test(s[1])&&+s[1]<=5?'lvl':'')}${del(`lang.${i}`)}</span></li>`).join('')}</ul>${add('lang','Thêm ngôn ngữ')}
+       <h3 style="margin-top:24px">${t('interests')}</h3><ul>${D.interests.map((s,i)=>`<li>${E('span',`interests.${i}`,s,'x')}${del(`interests.${i}`)}</li>`).join('')}</ul>${add('interests','Thêm sở thích')}</div>
    </div></div>
-   <div class="row"><div class="lab">Selected projects</div><div><div class="teaser">${P.slice(0,3).map(q=>`<a href="#${q.id}" aria-label="${esc(q.t)}">${coverImg(q)}</a>`).join('')}</div><a class="more" href="#works">All ${P.length} projects →</a></div></div>
+   <div class="row"><div class="lab">${t('selected')}</div><div><div class="teaser">${P.slice(0,3).map(q=>`<a href="#${q.id}" aria-label="${esc(q.t)}">${coverImg(q)}</a>`).join('')}</div><a class="more" href="#works">${t('all',P.length)}</a></div></div>
   </div>`;
   $('#contact').innerHTML=`${E('h2','profile.cta',p.cta,'big')}<div class="f2">
-    <span${p.email?'':' class="ed"'}>Email: <a href="mailto:${esc(p.email)}">${E('span','profile.email',p.email)}</a></span>
-    <span${p.phone?'':' class="ed"'}>Phone: <a href="tel:${esc(telOf(p.phone))}">${E('span','profile.phone',p.phone)}</a></span>
+    <span${p.email?'':' class="ed"'}>${t('email')}: <a href="mailto:${esc(p.email)}">${E('span','profile.email',p.email)}</a></span>
+    <span${p.phone?'':' class="ed"'}>${t('phone')}: <a href="tel:${esc(telOf(p.phone))}">${E('span','profile.phone',p.phone)}</a></span>
     <span${p.behance?'':' class="ed"'}><a href="${esc(safeUrl(p.behance))}" target="_blank" rel="noopener">Behance / website ↗</a> ${E('span','profile.behance',p.behance,'ed')}</span>
     <span>© 2026 ${esc(p.name)}</span></div>`;
   document.querySelectorAll('[data-name]').forEach(n=>n.textContent=p.name);
@@ -333,7 +527,7 @@ function renderCV(){
 function renderWorks(){
   const P=D.projects;
   $('#grid').innerHTML=P.map((p,i)=>(i?'<div class="gap" aria-hidden="true"></div>':'')+`<a class="panel" href="#${p.id}" data-i="${p.n}">${coverImg(p,'',p.n>2)}<span class="pnum" aria-hidden="true">${pad(p.n)}</span>
-    <div class="pcap pad"><div><h2 class="big">${esc(p.t)}</h2><p>${esc([p.k,p.loc,p.y].filter(Boolean).join(' · ')||'Coming soon')}</p></div><span class="go">View project →</span></div></a>`).join('');
+    <div class="pcap pad"><div><h2 class="big">${esc(p.t)}</h2><p>${esc([p.k,p.loc,p.y].filter(Boolean).join(' · ')||t('soon'))}</p></div><span class="go">${t('viewProject')}</span></div></a>`).join('');
   $('#pcount').innerHTML=P.map(p=>`<a href="#${p.id}" data-i="${p.n}" data-jump="${p.n}">${pad(p.n)}</a>`).join('');
   observePanels();
   idx();
@@ -342,11 +536,11 @@ let sortK='n',sortD=1;
 function idx(){
   const rows=[...D.projects].sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortD);
   const hb=(k,l)=>`<button data-k="${k}">${l}${sortK===k?(sortD>0?' ↓':' ↑'):''}</button>`;
-  $('#idx').innerHTML=`<div class="h"><span>${hb('n','No.')}</span><span>${hb('t','Project')}</span><span>${hb('k','Typology')}</span><span>${hb('loc','Location')}</span><span class="yr">${hb('y','Year')}</span></div>`+
+  $('#idx').innerHTML=`<div class="h"><span>${hb('n',t('no'))}</span><span>${hb('t',t('project'))}</span><span>${hb('k',t('typology'))}</span><span>${hb('loc',t('location'))}</span><span class="yr">${hb('y',t('year'))}</span></div>`+
    rows.map(p=>`<a href="#${p.id}" data-c="${esc(coverSrc(p))}"><span>${pad(p.n)}</span><b>${esc(p.t)}</b><span>${esc(p.k)}</span><span>${esc(p.loc)}</span><span class="yr">${esc(p.y)}</span></a>`).join('');
 }
 function vidHTML(p){const id=esc(p.video),u=`https://www.youtube.com/watch?v=${id}`;const emb=!/claude/.test(location.hostname);
-  return `<section class="vid"><div class="vbox">${emb?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(p.t)} video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:`<a href="${u}" target="_blank" rel="noopener"><img src="${esc(p.coverUrl)}" alt=""><span class="vplay" aria-hidden="true"></span></a>`}</div><p class="vcap">${esc(p.videoCap||'Research video')} · <a href="${u}" target="_blank" rel="noopener">Watch on YouTube</a></p></section>`}
+  return `<section class="vid"><div class="vbox">${emb?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(p.t)} video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:`<a href="${u}" target="_blank" rel="noopener"><img src="${esc(p.coverUrl)}" alt=""><span class="vplay" aria-hidden="true"></span></a>`}</div><p class="vcap">${esc(p.videoCap||(L==='vi'?'Video nghiên cứu':'Research video'))} · <a href="${u}" target="_blank" rel="noopener">${t('yt')}</a></p></section>`}
 function layHTML(p){let j=0;const fig=(o,k=1)=>{const a=(o.w/o.h)*k;return `<figure class="lit" style="${o.mw?`flex:none;width:${o.mw};margin-inline:auto`:`flex:${a.toFixed(4)} 1 0`}"><button data-j="${j++}" aria-label="Open ${esc(o.cap||'drawing')}"><img loading="${j<3?'eager':'lazy'}" src="${esc(o.src)}" width="${o.w}" height="${o.h}" alt="${esc(p.t)}: ${esc(o.cap||'drawing')}"></button>${o.cap?`<figcaption>${esc(o.cap)}</figcaption>`:''}</figure>`};
   const ra=it=>it.fr?it.fr:it.col?1/it.col.reduce((s,o)=>s+o.h/o.w,0):it.w/it.h;
   const rowH=row=>{const t=row.reduce((s,it)=>s+ra(it),0),k=t<1?1/t:1;return `<div class="lrow">${row.map(it=>{if(!it.col)return fig(it,k);const a=ra(it)*k;return `<div class="lcol${it.end?' end':''}" style="flex:${a.toFixed(4)} 1 0">${it.col.map(o=>fig(o)).join('')}</div>`}).join('')}</div>`};
@@ -361,11 +555,11 @@ function detail(i){
     <p class="hint" style="padding-top:20px">Ô bên dưới: thông số dự án. "Card" = chữ nhỏ hiện ở danh sách dự án.</p>
     <dl class="facts">${p.f.map((f,j)=>editing||String(f[1]).trim()?`<div>${E('dt',`${k}.f.${j}.0`,f[0])}<dd>${E('span',`${k}.f.${j}.1`,f[1])}${del(`${k}.f.${j}`)}</dd></div>`:'').join('')}</dl>
     <div class="ed" style="gap:24px;flex-wrap:wrap;padding-top:16px;font-size:15px"><span>Card · địa điểm: ${E('span',k+'.loc',p.loc)}</span><span>Card · năm: ${E('span',k+'.y',p.y)}</span>${add(k+'.f','Thêm thông số')}</div>
-    ${editing||p.d?`<div class="row" style="border:0"><div class="lab"><a href="#works">← All projects</a></div>${E('p',k+'.d',p.d,'state')}</div>`:`<div style="padding-block:28px"><a class="lab" href="#works">← All projects</a></div>`}
-    ${p.layout?layHTML(p):''}<div class="boards">${pages.length?pages.slice(layItems(p).length).map((b,jj)=>{const j=jj+layItems(p).length;return `<div class="bwrap"><button data-j="${j}" aria-label="Open board ${j+1} of ${pages.length}"><img loading="${j<2?'eager':'lazy'}" src="${esc(b.src)}" alt="${esc(p.t)}, board ${j+1}"${b.w?` width="${b.w}" height="${b.h}" style="aspect-ratio:auto"`:b.j===undefined?' width="1820" height="910"':' style="aspect-ratio:auto"'}></button>${b.j!==undefined?del(`${k}.boards.${b.j}`):''}</div>`}).join(''):'<div class="empty">Images coming soon</div>'}
+    ${editing||p.d?`<div class="row" style="border:0"><div class="lab"><a href="#works">${t('back')}</a></div>${E('p',k+'.d',p.d,'state')}</div>`:`<div style="padding-block:28px"><a class="lab" href="#works">${t('back')}</a></div>`}
+    ${p.layout?layHTML(p):''}<div class="boards">${pages.length?pages.slice(layItems(p).length).map((b,jj)=>{const j=jj+layItems(p).length;return `<div class="bwrap"><button data-j="${j}" aria-label="Open board ${j+1} of ${pages.length}"><img loading="${j<2?'eager':'lazy'}" src="${esc(b.src)}" alt="${esc(p.t)}, board ${j+1}"${b.w?` width="${b.w}" height="${b.h}" style="aspect-ratio:auto"`:b.j===undefined?' width="1820" height="910"':' style="aspect-ratio:auto"'}></button>${b.j!==undefined?del(`${k}.boards.${b.j}`):''}</div>`}).join(''):`<div class="empty">${t('imgSoon')}</div>`}
      <div><button class="upl ed" data-up="${k}.boards">+ Thêm ảnh / board</button></div></div>${p.video?vidHTML(p):''}
    </div>
-   <a class="next" href="#${next.id}">${coverImg(next)}<div class="cap pad"><small>Next project →</small><h2>${esc(next.t)}</h2></div></a>`;
+   <a class="next" href="#${next.id}">${coverImg(next)}<div class="cap pad"><small>${t('next')}</small><h2>${esc(next.t)}</h2></div></a>`;
   cur=pages;
   $('#track').innerHTML=pages.map(b=>`<figure><img loading="lazy" src="${esc(b.src)}" alt=""></figure>`).join('');
 }
@@ -377,7 +571,7 @@ function observePanels(){
   document.querySelectorAll('.panel').forEach(el=>pio.observe(el));
 }
 function number(){D.projects.forEach((p,i)=>p.n=i+1)}
-function renderAll(){number();renderCV();renderWorks();if(curI>=0&&location.hash.slice(1)===D.projects[curI]?.id)detail(curI);if(editing)setEditable(true)}
+function renderAll(){number();langUI();renderCV();renderWorks();if(curI>=0&&location.hash.slice(1)===D.projects[curI]?.id)detail(curI);if(editing)setEditable(true)}
 
 /* routing */
 const hd=document.querySelector('header');
@@ -424,7 +618,7 @@ track.addEventListener('scroll',()=>{const j=Math.round(track.scrollLeft/track.c
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')go(at-1);if(e.key==='ArrowRight')go(at+1)});
 
 /* edit mode */
-let editing=false,db=null,snapshot=null;
+let db=null,snapshot=null;
 const getP=(path)=>path.split('.').reduce((o,k)=>o?.[k],D);
 function setP(path,v){const ks=path.split('.'),last=ks.pop();const o=ks.reduce((o,k)=>o?.[k],D);if(o&&last in o)o[last]=v}
 function collect(){document.querySelectorAll('[data-p]').forEach(el=>setP(el.dataset.p,el.textContent.replace(/\s+/g,' ').trim()))}
@@ -436,8 +630,8 @@ function clean(){
   D.exp.forEach(e=>e[2]=e[2].filter(x=>String(x).trim()));
   D.projects.forEach(p=>p.f=p.f.filter(nonEmpty));
 }
-function startEdit(){snapshot=JSON.stringify(D);editing=true;document.body.classList.add('editing');renderAll();msg('Bấm vào chữ có khung nét đứt để sửa. Ô để trống sẽ bị xoá khi lưu.')}
-function stopEdit(){editing=false;document.body.classList.remove('editing');setEditable(false)}
+function startEdit(){editing=true;applyLang();snapshot=JSON.stringify(D);document.body.classList.add('editing');renderAll();msg('Bấm vào chữ có khung nét đứt để sửa. Ô để trống sẽ bị xoá khi lưu.')}
+function stopEdit(){editing=false;applyLang();document.body.classList.remove('editing');setEditable(false)}
 function msg(t){$('#edmsg').textContent=t}
 document.addEventListener('click',e=>{
   if(!editing)return;
@@ -465,7 +659,7 @@ document.addEventListener('click',async e=>{
 },true);
 function setP2(path,v){const ks=path.split('.'),last=ks.pop();const o=ks.length?getP(ks.join('.')):D;if(o)o[last]=v}
 $('#edbtn').onclick=startEdit;
-$('#edcancel').onclick=()=>{D=JSON.parse(snapshot);stopEdit();renderAll()};
+$('#edcancel').onclick=()=>{BASE=JSON.parse(snapshot);stopEdit();renderAll()};
 $('#edsave').onclick=async()=>{
   collect();clean();
   const btn=$('#edsave');btn.disabled=true;msg('Đang lưu…');
@@ -481,7 +675,7 @@ function merge(saved){
   for(const k of Object.keys(out)){if(k==='projects')continue;if(saved[k]!==undefined&&typeof saved[k]===typeof out[k]){const dv=out[k];out[k]=saved[k];if(k==='profile'&&saved[k]&&typeof saved[k]==='object')for(const f of ['email','phone','behance'])if(!saved[k][f]&&dv[f])out[k]={...out[k],[f]:dv[f]}}}
   if(Array.isArray(saved.projects))out.projects=out.projects.map(p=>{const s=saved.projects.find(x=>x&&x.id===p.id)||{};
     const r={...p};for(const f of ['t','k','c','loc','y','d','cover'])if(typeof s[f]==='string')r[f]=s[f];if(Array.isArray(s.boards))r.boards=s.boards.filter(x=>typeof x==='string');if(Array.isArray(s.f))r.f=s.f.filter(Array.isArray).map(x=>[String(x[0]??''),String(x[1]??'')]);return r});
-  D=out;
+  BASE=out;applyLang();
 }
 async function initData(){
   if(!window.claude?.use)return;
@@ -508,7 +702,8 @@ function tick(){hdr();if(!$('#v-works').classList.contains('on')||$('#grid').hid
 addEventListener('scroll',()=>{hdr();if(!lenis)tick()},{passive:true});addEventListener('resize',tick);
 addEventListener('hashchange',route);
 try{view(localStorage.getItem('pv')||'grid')}catch(_){view('grid')}
-number();renderCV();renderWorks();route();
+$('#lng').onclick=()=>setLang(L==='vi'?'en':'vi');
+number();langUI();renderCV();renderWorks();route();
 initData();
 }
 </script>
